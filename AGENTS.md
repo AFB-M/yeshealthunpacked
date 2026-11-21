@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+
+- Use TanStack file routes and keep shared navigation in the root layout; the explore parent renders an Outlet so objective pages mount correctly.
+- Keep replaceable strategy, opportunity and pathway matching data in browser-safe data modules; mock guide responses live in a separate service to allow future integration without rewriting the UI.
+- This frontend prototype has no server AI calls or authentication; only optional pathway responses persist in browser storage, while the conversation is session-only.
+- Compose chat using installed AI Elements conversation, message, prompt input and shimmer primitives; align local button sizes with their contracts.
+- Resolve static objective content from route params in the component and head; never send UI icons or components through serializable loader data.
