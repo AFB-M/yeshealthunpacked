@@ -11,3 +11,8 @@
 - [x] Separate centrally managed official content, interpretations and participation suggestions
 - [x] Give each objective distinct explanations while preserving its layout and interactions
 - [x] Verify content safeguards and all five desktop/mobile objective pages
+
+## Verified strategy implementation
+- [x] Check printed pages 34–38 and shared responsibilities on pages 43–44
+- [x] Populate central objective content and six labelled sections without design changes
+- [x] Test verified references, shared-role boundaries and all five pages

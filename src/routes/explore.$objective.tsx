@@ -1,15 +1,8 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ChevronRight,
-  FileText,
-  Info,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight, FileText, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { objectives, pageHead, strategyUrl, strategyPdf } from "@/data/strategy";
-import { objectiveContent } from "@/data/objective-content";
+import { objectives, pageHead, strategyUrl } from "@/data/strategy";
+import { objectiveContent, sharedStakeholderRoles } from "@/data/objective-content";
 export const Route = createFileRoute("/explore/$objective")({
   beforeLoad: ({ params }) => {
     if (!objectives.some((o) => `objective-${o.id}` === params.objective)) throw notFound();
@@ -48,93 +41,87 @@ function ObjectiveDetail() {
       <section className="section">
         <div className="container detail-grid">
           <article className="detail-content">
-            <div className="notice">
-              <Info className="size-4" />
-              <span>
-                Source transparency: explanations below are editorial interpretations. Participation
-                suggestions are illustrative, not official opportunities. Official activities,
-                commitments and stakeholder roles remain clearly labelled until verified.
-              </span>
-            </div>
-            <h2>Objective overview</h2>
+            <h2>What the strategy says</h2>
             <p>
-              <strong>Editorial interpretation — </strong>
+              <strong>From the strategy: </strong>
               {content.overview.text}
             </p>
-            <h2>What the strategy means in plain language</h2>
             <p>
-              <strong>Plain-language interpretation — </strong>
+              <strong>In plain language: </strong>
               {content.plainLanguage.text}
             </p>
-            <h2>Key strategic activities and commitments</h2>
-            {content.activitiesAndCommitments.status === "unverified" ? (
-              <p>{content.activitiesAndCommitments.placeholder}</p>
-            ) : (
+            <h2>What the strategy proposes</h2>
+            {content.activitiesAndCommitments.status === "verified" ? (
               <>
                 <p>
-                  <strong>Verified official strategy content</strong>
+                  <strong>From the strategy: </strong>Proposed actions on printed page{" "}
+                  {content.activitiesAndCommitments.pages.join(", ")}.
                 </p>
                 <ul>
                   {content.activitiesAndCommitments.statements.map((statement) => (
                     <li key={statement}>{statement}</li>
                   ))}
                 </ul>
-                <a
-                  href={content.activitiesAndCommitments.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="section-link"
-                >
-                  Official source · pp. {content.activitiesAndCommitments.pages.join(", ")}
-                </a>
+                <p>
+                  These are strategy proposals, not confirmation that every programme is operating
+                  or accepting applications.
+                </p>
               </>
+            ) : (
+              <p>{content.activitiesAndCommitments.placeholder}</p>
             )}
-            <h2>Why this objective matters</h2>
+            <h2>Why it matters</h2>
             <p>
-              <strong>Editorial interpretation — </strong>
+              <strong>In plain language: </strong>
               {content.whyItMatters.text}
             </p>
-            <h2>Potential ways young Africans can contribute</h2>
+            <h2>Where young people could contribute</h2>
             <p>
-              <strong>Illustrative suggestions — </strong>These are ideas to explore, not official
-              activities, recruitment or endorsed programmes.
+              <strong>Ways to contribute: </strong>Illustrative suggestions to explore, not official
+              appointments, endorsed programmes or guaranteed opportunities.
             </p>
             <ul>
-              {content.participation.suggestions.map((p) => (
-                <li key={p}>{p}</li>
+              {content.participation.suggestions.map((suggestion) => (
+                <li key={suggestion}>{suggestion}</li>
               ))}
             </ul>
-            <h2>Relevant stakeholder roles</h2>
-            {content.stakeholderRoles.status === "unverified" ? (
-              <p>{content.stakeholderRoles.placeholder}</p>
-            ) : (
-              <>
-                <p>
-                  <strong>Verified official stakeholder roles</strong>
-                </p>
-                <ul>
-                  {content.stakeholderRoles.statements.map((statement) => (
-                    <li key={statement}>{statement}</li>
-                  ))}
-                </ul>
-                <a
-                  href={content.stakeholderRoles.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="section-link"
-                >
-                  Official source · pp. {content.stakeholderRoles.pages.join(", ")}
-                </a>
-              </>
-            )}
+            <h2>Who has a role</h2>
+            <p>
+              <strong>In plain language: </strong>
+              {content.stakeholderMapping.text}
+            </p>
+            <p>
+              <strong>From the strategy: </strong>The implementation chapter sets out these
+              cross-cutting responsibilities on printed pages 43–44. They apply across the strategy,
+              not as additional objective-specific assignments.
+            </p>
+            <ul>
+              {sharedStakeholderRoles.actors.map((actor) => (
+                <li key={actor.name}>
+                  <strong>{actor.name}: </strong>
+                  {actor.responsibility} (printed p. {actor.page})
+                </li>
+              ))}
+            </ul>
             <h2 className="flex items-center gap-3">
-              <FileText className="size-5" /> Official strategy references
+              <FileText className="size-5" /> Source and further reading
             </h2>
             <p>
-              YES!Health: Youth Engagement and Participation in Global Health Strategy 2025–2028,
-              {content.reference.section}. {content.reference.note}
+              <strong>From the strategy: </strong>YES!Health: Youth Engagement and Participation in
+              Global Health Strategy 2025–2028. {content.reference.section}, printed p.{" "}
+              {content.reference.pages.join(", ")}. {content.reference.note}
             </p>
-            <a href={strategyPdf} target="_blank" rel="noreferrer" className="section-link">
+            <p>
+              Printed page references follow the page numbers shown in the document. Interpretations
+              and contribution suggestions are written for this independent platform, not quoted
+              from Africa CDC.
+            </p>
+            <a
+              href={content.reference.url}
+              target="_blank"
+              rel="noreferrer"
+              className="section-link"
+            >
               Open the original strategy PDF <ArrowUpRight className="size-4" />
             </a>
           </article>
