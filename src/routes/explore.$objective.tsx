@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { objectives, pageHead, strategyUrl, strategyPdf } from "@/data/strategy";
+import { objectiveContent } from "@/data/objective-content";
 export const Route = createFileRoute("/explore/$objective")({
   beforeLoad: ({ params }) => {
     if (!objectives.some((o) => `objective-${o.id}` === params.objective)) throw notFound();
@@ -25,7 +26,8 @@ export const Route = createFileRoute("/explore/$objective")({
 function ObjectiveDetail() {
   const { objective } = Route.useParams();
   const o = objectives.find((item) => `objective-${item.id}` === objective);
-  if (!o) throw notFound();
+  const content = objectiveContent.find((item) => item.id === o?.id);
+  if (!o || !content) throw notFound();
   const context = `I'm exploring Objective ${o.id}: ${o.title}.`;
   return (
     <main>
@@ -49,47 +51,88 @@ function ObjectiveDetail() {
             <div className="notice">
               <Info className="size-4" />
               <span>
-                Draft explanatory content. The activities and pathways below are illustrative ideas,
-                not verified official commitments.
+                Source transparency: explanations below are editorial interpretations. Participation
+                suggestions are illustrative, not official opportunities. Official activities,
+                commitments and stakeholder roles remain clearly labelled until verified.
               </span>
             </div>
-            <h2>What the strategy says</h2>
+            <h2>Objective overview</h2>
             <p>
-              This objective focuses on{" "}
-              {o.description.charAt(0).toLowerCase() + o.description.slice(1)} This is a
-              plain-language overview, not a direct quote. Read the original strategy for its full
-              framing, proposed activities and institutional responsibilities.
+              <strong>Editorial interpretation — </strong>
+              {content.overview.text}
             </p>
-            <h2>Key activities to explore</h2>
-            <ul>
-              {o.activities.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-            <h2>Why it matters</h2>
+            <h2>What the strategy means in plain language</h2>
             <p>
-              {o.short} means making it easier for young people to contribute their expertise,
-              perspectives and energy. Public health benefits when diverse young people can engage
-              meaningfully rather than simply being consulted.
+              <strong>Plain-language interpretation — </strong>
+              {content.plainLanguage.text}
             </p>
-            <h2>Potential youth participation pathways</h2>
+            <h2>Key strategic activities and commitments</h2>
+            {content.activitiesAndCommitments.status === "unverified" ? (
+              <p>{content.activitiesAndCommitments.placeholder}</p>
+            ) : (
+              <>
+                <p>
+                  <strong>Verified official strategy content</strong>
+                </p>
+                <ul>
+                  {content.activitiesAndCommitments.statements.map((statement) => (
+                    <li key={statement}>{statement}</li>
+                  ))}
+                </ul>
+                <a
+                  href={content.activitiesAndCommitments.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="section-link"
+                >
+                  Official source · pp. {content.activitiesAndCommitments.pages.join(", ")}
+                </a>
+              </>
+            )}
+            <h2>Why this objective matters</h2>
+            <p>
+              <strong>Editorial interpretation — </strong>
+              {content.whyItMatters.text}
+            </p>
+            <h2>Potential ways young Africans can contribute</h2>
+            <p>
+              <strong>Illustrative suggestions — </strong>These are ideas to explore, not official
+              activities, recruitment or endorsed programmes.
+            </p>
             <ul>
-              {o.pathways.map((p) => (
+              {content.participation.suggestions.map((p) => (
                 <li key={p}>{p}</li>
               ))}
             </ul>
             <h2>Relevant stakeholder roles</h2>
-            <p>
-              Participation in this area may involve {o.stakeholders.join(", ").toLowerCase()}.
-              Their exact roles and responsibilities should be checked against the original
-              strategy.
-            </p>
+            {content.stakeholderRoles.status === "unverified" ? (
+              <p>{content.stakeholderRoles.placeholder}</p>
+            ) : (
+              <>
+                <p>
+                  <strong>Verified official stakeholder roles</strong>
+                </p>
+                <ul>
+                  {content.stakeholderRoles.statements.map((statement) => (
+                    <li key={statement}>{statement}</li>
+                  ))}
+                </ul>
+                <a
+                  href={content.stakeholderRoles.sourceUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="section-link"
+                >
+                  Official source · pp. {content.stakeholderRoles.pages.join(", ")}
+                </a>
+              </>
+            )}
             <h2 className="flex items-center gap-3">
-              <FileText className="size-5" /> Source references
+              <FileText className="size-5" /> Official strategy references
             </h2>
             <p>
               YES!Health: Youth Engagement and Participation in Global Health Strategy 2025–2028,
-              Strategic Objective {o.id}. Page reference has not yet been verified.
+              {content.reference.section}. {content.reference.note}
             </p>
             <a href={strategyPdf} target="_blank" rel="noreferrer" className="section-link">
               Open the original strategy PDF <ArrowUpRight className="size-4" />

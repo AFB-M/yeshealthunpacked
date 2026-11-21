@@ -36,3 +36,4 @@ use the editor.
 - This frontend prototype has no server AI calls or authentication; only optional pathway responses persist in browser storage, while the conversation is session-only.
 - Compose chat using installed AI Elements conversation, message, prompt input and shimmer primitives; align local button sizes with their contracts.
 - Resolve static objective content from route params in the component and head; never send UI icons or components through serializable loader data.
+- Manage detail-page explanations in the central objective-content module, separate from discovery and matching data; distinguish editorial interpretations, illustrative participation ideas and source-verification states so official claims are not inferred from suggestions.
