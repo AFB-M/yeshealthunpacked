@@ -59,3 +59,19 @@ The source now has its verified official URL.
 The Guide intentionally remains demo-only. Known ranking weaknesses must be
 addressed in a separately authorised grounded-answer phase, not hidden by
 claiming every returned passage is sufficient evidence.
+
+## Retrieval-only evaluation
+
+```sh
+bun scripts/knowledge/evaluate-retrieval.mjs before
+bun scripts/knowledge/evaluate-retrieval.mjs after
+bun test scripts/knowledge/retrieval.test.mjs
+```
+
+The baseline uses the original semantic RPC; the comparison uses the hybrid
+RPC and identical query vectors cached in `/tmp`. Only 15 question embeddings
+are generated for a fresh comparison; no PDF re-ingestion or document-vector
+updates occur. The evaluation checkpoint blocks failed runs until an operator
+restores access and explicitly clears the pause. No automatic probes run.
+`data/knowledge/retrieval-quality-report.md` contains all before/after passages,
+printed references, assessments and the remaining grounded-answer limitations.

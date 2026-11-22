@@ -187,6 +187,30 @@ export type Database = {
           source_url: string
         }[]
       }
+      match_knowledge_chunks_hybrid: {
+        Args: {
+          filter_objective?: number
+          filter_source_id?: string
+          filter_source_type?: string
+          match_count?: number
+          query_embedding: string
+          query_keywords: string
+        }
+        Returns: {
+          content: string
+          id: string
+          keyword_rank: number
+          objective_number: number
+          page_number: string
+          retrieval_score: number
+          section_title: string
+          semantic_rank: number
+          similarity: number
+          source_id: string
+          source_title: string
+          source_url: string
+        }[]
+      }
     }
     Enums: {
       source_category:

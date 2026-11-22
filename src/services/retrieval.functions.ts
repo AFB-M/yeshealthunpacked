@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { EMBEDDING_MODEL, orderedEmbeddings } from "./embedding-contract";
+import { retrievalKeywords } from "./retrieval-query";
 
 // Must match the knowledge_chunks.embedding column (3072 dims).
 export { EMBEDDING_MODEL } from "./embedding-contract";
@@ -32,7 +33,7 @@ export const getKnowledgeStatus = createServerFn({ method: "GET" }).handler(asyn
   return { ready: (count ?? 0) > 0, chunks: count ?? 0 };
 });
 
-/** Embeds a question and returns the top-K verified chunks with source references. */
+/** Embeds the original question; hybrid ranking uses search-only vocabulary. */
 export const retrieveChunks = createServerFn({ method: "POST" })
   .inputValidator((i: { query: string; topK?: number; objective?: number }) => ({
     query: String(i.query).slice(0, 2000),
@@ -59,8 +60,9 @@ export const retrieveChunks = createServerFn({ method: "POST" })
     }
     const embedding = orderedEmbeddings(await res.json(), 1)[0];
     if (!embedding) throw new Error("No embedding returned");
-    const { data: rows, error } = await publicClient().rpc("match_knowledge_chunks", {
+    const { data: rows, error } = await publicClient().rpc("match_knowledge_chunks_hybrid", {
       query_embedding: JSON.stringify(embedding),
+      query_keywords: retrievalKeywords(data.query),
       match_count: data.topK,
       ...(data.objective ? { filter_objective: data.objective } : {}),
     });

@@ -39,3 +39,4 @@ use the editor.
 - Manage verified detail-page intent, proposals and printed references in the central objective-content module, separate from discovery and matching data; keep shared cross-cutting responsibilities separate from explanatory objective mappings and participation suggestions so new duties are not inferred.
 - Keep reviewed ingestion manifests outside the browser graph and ingest only with operator commands; stable document IDs, passage checksums and existing unique chunk indices prevent duplicates and unnecessary embedding charges.
 - Preserve physical PDF pages separately from visible printed labels, including unnumbered annex continuations, so citations never silently fabricate page numbers.
+- Rank verified evidence with semantic/keyword reciprocal-rank fusion; keep search vocabulary separate from original text and metadata, preserve strict explicit filters, and compare changes using identical cached query vectors before publishing evaluation claims.

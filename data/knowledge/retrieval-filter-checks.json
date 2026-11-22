@@ -1,0 +1,244 @@
+[
+  {
+    "name": "objective 1 strict",
+    "filters": {
+      "filter_objective": 1
+    },
+    "passages": [
+      {
+        "id": "92547115-5e94-4aed-ae55-1779086f22b0",
+        "content": "Strategic objective 1: Architectures for Youth Engagement\n\nDevelop an architecture to coordinate and mainstream youth engagement within the Africa CDC.\n\n## ACTIONS:\n\n1. Implement a comprehensive strategy to mobilise, meaningfully engage and empower young people.\n\n2. Commit human and financial resources to deliver and mainstream youth engagement across the Africa CDC programmes/divisions/activities.\n\n3. Deliver reports on the state of youth engagement in public/global health in Africa at CPHIA.\n\n4. Institutionalise the YAT4H through regular recruitment of the advisory team’s members and active engagement in policy decisions pertaining to youth and health at the Africa CDC. Embed the YAT4H in the architecture of the Youth Programme.\n\n5. Prioritise the active involvement of youth at all stages of implementation and knowledge management on the Africa CDC Strategic Plan.",
+        "section_title": "Strategic objective 1: Architectures for Youth Engagement",
+        "page_number": "34",
+        "objective_number": 1,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.79716873659067,
+        "semantic_rank": 1,
+        "keyword_rank": 1,
+        "retrieval_score": 0.119047619047619
+      },
+      {
+        "id": "c19b12b0-fdeb-409b-a9f4-054468d33285",
+        "content": "Chapter 4 — Success indicators for strategic objective 1\n\nStrategic objective: Develop an architecture to coordinate and mainstream youth engagement within the Africa CDC.\n\nIndicators:\nThe Strategy for Youth Engagement and Participation in Global Health is fully implemented. Number of countries adopting the strategy at national levels. Number of RECs adopting and engaged to support the implementation of the Africa CDC Strategy for Youth at regional level. The YAT4H has been institutionalised. Number of youth experts engaged by the Africa CDC in knowledge exchange and data collection on health across the Africa CDC events and programmes annually. An annual state of youth engagement in global health activity held",
+        "section_title": "Chapter 4 — Success indicators for strategic objective 1",
+        "page_number": "49",
+        "objective_number": 1,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.764489238833589,
+        "semantic_rank": 2,
+        "keyword_rank": 2,
+        "retrieval_score": 0.113636363636364
+      }
+    ]
+  },
+  {
+    "name": "objective 2 strict",
+    "filters": {
+      "filter_objective": 2
+    },
+    "passages": [
+      {
+        "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+        "content": "Strategic objective 2: Accessible and Inclusive Spaces\n\nFacilitate accessible and inclusive spaces (physical and digital) for active and meaningful youth engagement and collaboration.\n\n## ACTIONS:\n\n1. Convene virtual, hybrid and in-person events, such as Youth Voices (see annex 1), for youth in public health on the continent to share and exchange knowledge and cross fertilisation of new ideas.\n\n2. Establish sustainable, timely digital platforms and communication channels for young people to access and exchange knowledge and resources, especially during public health emergencies and threats.\n\n3. Integrate African youth voices and knowledge into continental and global spaces and policy processes by platforming youth at major continental and global summits and assemblies such as the CPHIA, United Nations General Assembly (UNGA) and the World Health Assembly (WHA).\n\n4. Support the development of regional, national, and subnational youth engagement strategies and the involvement of youth in health programmes and initiatives.\n\n5. Recognise and showcase outstanding young health professionals and advocates at YPC/CPHIA etc. through awards and certifications.",
+        "section_title": "Strategic objective 2: Accessible and Inclusive Spaces",
+        "page_number": "35",
+        "objective_number": 2,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.755646537232249,
+        "semantic_rank": 1,
+        "keyword_rank": null,
+        "retrieval_score": 0.0476190476190476
+      },
+      {
+        "id": "465c6bdc-249e-4aed-a267-4da37c69a89d",
+        "content": "Chapter 4 — Success indicators for strategic objective 2\n\nStrategic objective: Facilitate accessible and inclusive spaces (physical and digital) for active and meaningful youth engagement and collaboration\n\nIndicators:\nNumber of events/youth dialogues organised annually to foster youth engagement on public health issues. Number of youths engaged through these platforms annually. Number of youth health champions trained in health programmes and initiatives annually. Number of youths reached out to communities annually. Number of youth health advocates recognised/awarded annually.",
+        "section_title": "Chapter 4 — Success indicators for strategic objective 2",
+        "page_number": "49",
+        "objective_number": 2,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.698684130152734,
+        "semantic_rank": 2,
+        "keyword_rank": null,
+        "retrieval_score": 0.0454545454545455
+      }
+    ]
+  },
+  {
+    "name": "existing source",
+    "filters": {
+      "filter_source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a"
+    },
+    "passages": [
+      {
+        "id": "29fbc6a6-281c-4182-adf5-bdaff270fd22",
+        "content": "Executive Summary — The five strategic objectives\n\nThe strategic objectives are:\n\n### Architectures for Youth Engagement:\nDevelop a framework for mainstreaming meaningful youth engagement in Africa CDC’s work and the New Public Health Order.\n\n### Accessible and Inclusive Spaces:\nCreate accessible spaces (physical and digital) for active youth collaboration and knowledge exchange.\n\n### Youth-led and Youth-oriented Partnerships:\nEmpower youth-led partnerships and initiatives in public health through collaboration and resource provision.\n\n### Talent/Workforce Development for Youth:\nExpand the public health workforce by developing capacity through training, mentorship, fellowships, and scholarships.\n\n### Financing for Youth-led Initiatives:\nEstablish sustainable funding mechanisms for youth-led programmes and innovation.\n\nThe Africa CDC Youth Engagement and Participation in Global Health Strategy is the first of its kind, aiming to mainstream African youth at all levels of Africa’s health service delivery, governance, and leadership. It recognises young Africans as existing leaders and changemakers who are already shaping the health of their communities.\n\nThe Africa CDC calls on member states, partners, and youth to join us as we work together towards an Africa where young people are engaged as equal partners and co-architects in building a safer, healthier, and prosperous continent for all.",
+        "section_title": "Executive Summary — The five strategic objectives",
+        "page_number": "9",
+        "objective_number": null,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.817442030590423,
+        "semantic_rank": 5,
+        "keyword_rank": 3,
+        "retrieval_score": 0.105217391304348
+      },
+      {
+        "id": "92547115-5e94-4aed-ae55-1779086f22b0",
+        "content": "Strategic objective 1: Architectures for Youth Engagement\n\nDevelop an architecture to coordinate and mainstream youth engagement within the Africa CDC.\n\n## ACTIONS:\n\n1. Implement a comprehensive strategy to mobilise, meaningfully engage and empower young people.\n\n2. Commit human and financial resources to deliver and mainstream youth engagement across the Africa CDC programmes/divisions/activities.\n\n3. Deliver reports on the state of youth engagement in public/global health in Africa at CPHIA.\n\n4. Institutionalise the YAT4H through regular recruitment of the advisory team’s members and active engagement in policy decisions pertaining to youth and health at the Africa CDC. Embed the YAT4H in the architecture of the Youth Programme.\n\n5. Prioritise the active involvement of youth at all stages of implementation and knowledge management on the Africa CDC Strategic Plan.",
+        "section_title": "Strategic objective 1: Architectures for Youth Engagement",
+        "page_number": "34",
+        "objective_number": 1,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.79716873659067,
+        "semantic_rank": 11,
+        "keyword_rank": 1,
+        "retrieval_score": 0.1036866359447
+      },
+      {
+        "id": "59c510d8-8bb4-4494-9985-4187da83814c",
+        "content": "Executive Summary\n\nAfrica’s youth, aged 15-35 and constituting over 65% of the continent’s population, play a crucial role in addressing prevailing health challenges such as HIV/AIDS, Malaria, and the more recent COVID-19 pandemic. Their innovative solutions and active participation in health systems and community outreach programmes are vital to building a safer and healthier Africa, as well as achieving global health security. However, despite their contributions, they remain underrepresented, with their voices largely unheard and ideas often overlooked in public health leadership, policy, and decision-making spaces.\n\nThe Africa Centres for Disease Control and Prevention (Africa CDC), as a continental health agency established to strengthen the capacity of Member States to detect, prevent, and quickly and effectively respond to disease threats, recognises the value that youth bring to advancing health security on the continent and globally. African youth, embodying the spirit of innovation, advocacy, and active participation, with an inherent understanding of their communities’ unique challenges, are crucial partners for the Africa CDC’s health promotion, health innovation and disease prevention efforts.\n\nEnsuring that youth are meaningfully engaged in all aspects of health programming, including governance, is crucial to harnessing their full potential for Africa’s health security and prosperity. Recognising this, the Africa CDC has been engaging African youth through initiatives such as the African Union (AU) COVID-19 Vaccination Bingwa Initiative, the Africa CDC’s inaugural Youth Advisory Team for Health (YAT4H), and its annual Youth Pre-Conference (YPC).\n\nThis document presents the Africa CDC Strategy for Youth Engagement and Participation in Global Health, which builds on the Africa CDC’s prior youth engagement efforts to create an enabling policy environment for youth engagement and leadership within Africa CDC and Africa’s public health architecture at large.",
+        "section_title": "Executive Summary",
+        "page_number": "8",
+        "objective_number": null,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.814660383156314,
+        "semantic_rank": 7,
+        "keyword_rank": 9,
+        "retrieval_score": 0.0887611749680715
+      },
+      {
+        "id": "c19b12b0-fdeb-409b-a9f4-054468d33285",
+        "content": "Chapter 4 — Success indicators for strategic objective 1\n\nStrategic objective: Develop an architecture to coordinate and mainstream youth engagement within the Africa CDC.\n\nIndicators:\nThe Strategy for Youth Engagement and Participation in Global Health is fully implemented. Number of countries adopting the strategy at national levels. Number of RECs adopting and engaged to support the implementation of the Africa CDC Strategy for Youth at regional level. The YAT4H has been institutionalised. Number of youth experts engaged by the Africa CDC in knowledge exchange and data collection on health across the Africa CDC events and programmes annually. An annual state of youth engagement in global health activity held",
+        "section_title": "Chapter 4 — Success indicators for strategic objective 1",
+        "page_number": "49",
+        "objective_number": 1,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.764489238833589,
+        "semantic_rank": 35,
+        "keyword_rank": 2,
+        "retrieval_score": 0.0863636363636364
+      },
+      {
+        "id": "b9256054-e384-4d29-83af-0c97c089c4ef",
+        "content": "DRIVERS AND ENABLERS\n\nPartnerships: Strategic partnerships are crucial for successful implementation of the Africa CDC Strategy for Youth Engagement and Participation in Global Health. By collaborating with a diverse range of stakeholders, including non-governmental organisations, civil society organisations, private sector entities, educational institutions, and youth-led organisations, the Africa CDC will leverage a wealth of expertise, resources, and networks. These partnerships will also enable the pooling of resources, sharing of best practices, and amplification of outreach efforts, ensuring that the youth engagement strategy is robust, inclusive, and far-reaching.\n\nCoordination: Effective coordination among Regional Coordinating Centres (RCCs), Member States, Regional Economic Communities (RECs), and partners is fundamental to the strategy’s success. This involves establishing clear communication channels, aligning objectives and activities, and ensuring that all stakeholders are engaged and informed throughout the process. Engaging with RCCs and Member States also ensures that the strategy is tailored to the specific needs and contexts of different regions, enhancing its relevance and effectiveness.",
+        "section_title": "DRIVERS AND ENABLERS",
+        "page_number": "41",
+        "objective_number": null,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.767018050733186,
+        "semantic_rank": 31,
+        "keyword_rank": 4,
+        "retrieval_score": 0.0821078431372549
+      }
+    ]
+  },
+  {
+    "name": "nonexistent source",
+    "filters": {
+      "filter_source_id": "00000000-0000-0000-0000-000000000000"
+    },
+    "passages": []
+  },
+  {
+    "name": "matching type",
+    "filters": {
+      "filter_source_type": "strategy_pdf"
+    },
+    "passages": [
+      {
+        "id": "29fbc6a6-281c-4182-adf5-bdaff270fd22",
+        "content": "Executive Summary — The five strategic objectives\n\nThe strategic objectives are:\n\n### Architectures for Youth Engagement:\nDevelop a framework for mainstreaming meaningful youth engagement in Africa CDC’s work and the New Public Health Order.\n\n### Accessible and Inclusive Spaces:\nCreate accessible spaces (physical and digital) for active youth collaboration and knowledge exchange.\n\n### Youth-led and Youth-oriented Partnerships:\nEmpower youth-led partnerships and initiatives in public health through collaboration and resource provision.\n\n### Talent/Workforce Development for Youth:\nExpand the public health workforce by developing capacity through training, mentorship, fellowships, and scholarships.\n\n### Financing for Youth-led Initiatives:\nEstablish sustainable funding mechanisms for youth-led programmes and innovation.\n\nThe Africa CDC Youth Engagement and Participation in Global Health Strategy is the first of its kind, aiming to mainstream African youth at all levels of Africa’s health service delivery, governance, and leadership. It recognises young Africans as existing leaders and changemakers who are already shaping the health of their communities.\n\nThe Africa CDC calls on member states, partners, and youth to join us as we work together towards an Africa where young people are engaged as equal partners and co-architects in building a safer, healthier, and prosperous continent for all.",
+        "section_title": "Executive Summary — The five strategic objectives",
+        "page_number": "9",
+        "objective_number": null,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.817442030590423,
+        "semantic_rank": 5,
+        "keyword_rank": 3,
+        "retrieval_score": 0.105217391304348
+      },
+      {
+        "id": "92547115-5e94-4aed-ae55-1779086f22b0",
+        "content": "Strategic objective 1: Architectures for Youth Engagement\n\nDevelop an architecture to coordinate and mainstream youth engagement within the Africa CDC.\n\n## ACTIONS:\n\n1. Implement a comprehensive strategy to mobilise, meaningfully engage and empower young people.\n\n2. Commit human and financial resources to deliver and mainstream youth engagement across the Africa CDC programmes/divisions/activities.\n\n3. Deliver reports on the state of youth engagement in public/global health in Africa at CPHIA.\n\n4. Institutionalise the YAT4H through regular recruitment of the advisory team’s members and active engagement in policy decisions pertaining to youth and health at the Africa CDC. Embed the YAT4H in the architecture of the Youth Programme.\n\n5. Prioritise the active involvement of youth at all stages of implementation and knowledge management on the Africa CDC Strategic Plan.",
+        "section_title": "Strategic objective 1: Architectures for Youth Engagement",
+        "page_number": "34",
+        "objective_number": 1,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.79716873659067,
+        "semantic_rank": 11,
+        "keyword_rank": 1,
+        "retrieval_score": 0.1036866359447
+      },
+      {
+        "id": "59c510d8-8bb4-4494-9985-4187da83814c",
+        "content": "Executive Summary\n\nAfrica’s youth, aged 15-35 and constituting over 65% of the continent’s population, play a crucial role in addressing prevailing health challenges such as HIV/AIDS, Malaria, and the more recent COVID-19 pandemic. Their innovative solutions and active participation in health systems and community outreach programmes are vital to building a safer and healthier Africa, as well as achieving global health security. However, despite their contributions, they remain underrepresented, with their voices largely unheard and ideas often overlooked in public health leadership, policy, and decision-making spaces.\n\nThe Africa Centres for Disease Control and Prevention (Africa CDC), as a continental health agency established to strengthen the capacity of Member States to detect, prevent, and quickly and effectively respond to disease threats, recognises the value that youth bring to advancing health security on the continent and globally. African youth, embodying the spirit of innovation, advocacy, and active participation, with an inherent understanding of their communities’ unique challenges, are crucial partners for the Africa CDC’s health promotion, health innovation and disease prevention efforts.\n\nEnsuring that youth are meaningfully engaged in all aspects of health programming, including governance, is crucial to harnessing their full potential for Africa’s health security and prosperity. Recognising this, the Africa CDC has been engaging African youth through initiatives such as the African Union (AU) COVID-19 Vaccination Bingwa Initiative, the Africa CDC’s inaugural Youth Advisory Team for Health (YAT4H), and its annual Youth Pre-Conference (YPC).\n\nThis document presents the Africa CDC Strategy for Youth Engagement and Participation in Global Health, which builds on the Africa CDC’s prior youth engagement efforts to create an enabling policy environment for youth engagement and leadership within Africa CDC and Africa’s public health architecture at large.",
+        "section_title": "Executive Summary",
+        "page_number": "8",
+        "objective_number": null,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.814660383156314,
+        "semantic_rank": 7,
+        "keyword_rank": 9,
+        "retrieval_score": 0.0887611749680715
+      },
+      {
+        "id": "c19b12b0-fdeb-409b-a9f4-054468d33285",
+        "content": "Chapter 4 — Success indicators for strategic objective 1\n\nStrategic objective: Develop an architecture to coordinate and mainstream youth engagement within the Africa CDC.\n\nIndicators:\nThe Strategy for Youth Engagement and Participation in Global Health is fully implemented. Number of countries adopting the strategy at national levels. Number of RECs adopting and engaged to support the implementation of the Africa CDC Strategy for Youth at regional level. The YAT4H has been institutionalised. Number of youth experts engaged by the Africa CDC in knowledge exchange and data collection on health across the Africa CDC events and programmes annually. An annual state of youth engagement in global health activity held",
+        "section_title": "Chapter 4 — Success indicators for strategic objective 1",
+        "page_number": "49",
+        "objective_number": 1,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.764489238833589,
+        "semantic_rank": 35,
+        "keyword_rank": 2,
+        "retrieval_score": 0.0863636363636364
+      },
+      {
+        "id": "b9256054-e384-4d29-83af-0c97c089c4ef",
+        "content": "DRIVERS AND ENABLERS\n\nPartnerships: Strategic partnerships are crucial for successful implementation of the Africa CDC Strategy for Youth Engagement and Participation in Global Health. By collaborating with a diverse range of stakeholders, including non-governmental organisations, civil society organisations, private sector entities, educational institutions, and youth-led organisations, the Africa CDC will leverage a wealth of expertise, resources, and networks. These partnerships will also enable the pooling of resources, sharing of best practices, and amplification of outreach efforts, ensuring that the youth engagement strategy is robust, inclusive, and far-reaching.\n\nCoordination: Effective coordination among Regional Coordinating Centres (RCCs), Member States, Regional Economic Communities (RECs), and partners is fundamental to the strategy’s success. This involves establishing clear communication channels, aligning objectives and activities, and ensuring that all stakeholders are engaged and informed throughout the process. Engaging with RCCs and Member States also ensures that the strategy is tailored to the specific needs and contexts of different regions, enhancing its relevance and effectiveness.",
+        "section_title": "DRIVERS AND ENABLERS",
+        "page_number": "41",
+        "objective_number": null,
+        "source_id": "920545b2-184f-5b63-adf5-ee977b4aef5a",
+        "source_title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "source_url": "https://youth.africacdc.org/yeshealth-strategy/",
+        "similarity": 0.767018050733186,
+        "semantic_rank": 31,
+        "keyword_rank": 4,
+        "retrieval_score": 0.0821078431372549
+      }
+    ]
+  },
+  {
+    "name": "nonmatching type",
+    "filters": {
+      "filter_source_type": "not_a_document_type"
+    },
+    "passages": []
+  }
+]

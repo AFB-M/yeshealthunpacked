@@ -23,3 +23,8 @@
 - [x] Register source, embed 75 semantic chunks and populate five objectives without duplicates
 - [x] Execute ten retrieval questions and document passages, references and weaknesses
 - [ ] Grounded answer step and switch guide to live mode (intentionally deferred; user requested demo mode)
+
+## Retrieval quality improvement
+- [x] Inspect all original results and institutional passages against live stored metadata
+- [x] Implement justified targeted ranking improvements without re-ingestion or guide activation
+- [x] Compare original ten and five focused queries, test filters, and document remaining limitations
