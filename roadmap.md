@@ -19,5 +19,7 @@
 
 ## Knowledge-base foundation
 - [x] Schema, vector search, private document storage, retrieval service
-- [ ] Ingest verified strategy PDF (needs approved extraction)
-- [ ] Grounded answer step and switch guide to live mode
+- [x] Ingest attached official strategy PDF, extract all 54 pages and preserve printed references
+- [x] Register source, embed 75 semantic chunks and populate five objectives without duplicates
+- [x] Execute ten retrieval questions and document passages, references and weaknesses
+- [ ] Grounded answer step and switch guide to live mode (intentionally deferred; user requested demo mode)
