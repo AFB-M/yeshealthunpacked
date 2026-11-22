@@ -33,7 +33,7 @@ use the editor.
 
 - Use TanStack file routes and keep shared navigation in the root layout; the explore parent renders an Outlet so objective pages mount correctly.
 - Keep replaceable strategy, opportunity and pathway matching data in browser-safe data modules; mock guide responses live in a separate service to allow future integration without rewriting the UI.
-- This frontend prototype has no server AI calls or authentication; only optional pathway responses persist in browser storage, while the conversation is session-only.
+- Knowledge base lives in Cloud (sources, knowledge_chunks, strategic_objectives, private source-documents bucket); visitors read only verified rows and writes are server-only. Retrieval runs in createServerFn (src/services/retrieval.functions.ts), and the guide stays in labelled demo mode via src/services/guide.ts until verified content is ingested. Pathway stays in browser storage; chat is session-only.
 - Compose chat using installed AI Elements conversation, message, prompt input and shimmer primitives; align local button sizes with their contracts.
 - Resolve static objective content from route params in the component and head; never send UI icons or components through serializable loader data.
 - Manage verified detail-page intent, proposals and printed references in the central objective-content module, separate from discovery and matching data; keep shared cross-cutting responsibilities separate from explanatory objective mappings and participation suggestions so new duties are not inferred.

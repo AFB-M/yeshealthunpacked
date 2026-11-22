@@ -16,7 +16,7 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { pageHead } from "@/data/strategy";
-import { mockGuideReply } from "@/services/mock-guide";
+import { askGuide } from "@/services/guide";
 export const Route = createFileRoute("/ask")({
   validateSearch: (s: Record<string, unknown>): { context: string | undefined } => ({
     context: typeof s["context"] === "string" ? s["context"].slice(0, 500) : undefined,
@@ -54,7 +54,7 @@ function Ask() {
     setInput("");
     setMessages((m) => [...m, { id: token * 2, role: "user", text: text.trim() }]);
     setBusy(true);
-    const reply = await mockGuideReply(text, context);
+    const reply = await askGuide(text, context);
     if (request.current !== token) return;
     setMessages((m) => [
       ...m,

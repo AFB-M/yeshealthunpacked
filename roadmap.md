@@ -16,3 +16,8 @@
 - [x] Check printed pages 34–38 and shared responsibilities on pages 43–44
 - [x] Populate central objective content and six labelled sections without design changes
 - [x] Test verified references, shared-role boundaries and all five pages
+
+## Knowledge-base foundation
+- [x] Schema, vector search, private document storage, retrieval service
+- [ ] Ingest verified strategy PDF (needs approved extraction)
+- [ ] Grounded answer step and switch guide to live mode
