@@ -5,7 +5,16 @@ export const answerSchema = z
   .object({
     supported: z.boolean(),
     statements: z.array(z.object({ text: z.string(), evidenceIds: z.array(z.string()) }).strict()),
-    suggestions: z.array(z.string()),
+    responseMode: z.enum(["informational", "personal", "comparison"]),
+    navigation: z
+      .object({
+        fit: z.string(),
+        contributions: z.array(z.string()),
+        recommendation: z.string(),
+        actions: z.array(z.string()),
+        uncertainty: z.string(),
+      })
+      .strict(),
     clarification: z.string(),
   })
   .strict();
@@ -42,6 +51,16 @@ export function validateAnswer(answer: GroundedAnswer, evidence: Evidence[]) {
     if (/https?:\/\/|\b(?:p\.|pp\.|page\s+\d)/i.test(statement.text))
       return { text: insufficientEvidence, citations: [] as GuideCitation[] };
   }
+  // Interpretations cannot introduce fabricated links, page labels or citation markers either.
+  const navigationValues = [
+    answer.navigation.fit,
+    answer.navigation.recommendation,
+    answer.navigation.uncertainty,
+    ...answer.navigation.contributions,
+    ...answer.navigation.actions,
+  ];
+  if (navigationValues.some((text) => /https?:\/\/|\b(?:p\.|pp\.|page\s+\d)|\[\d+\]/i.test(text)))
+    return { text: insufficientEvidence, citations: [] as GuideCitation[] };
   const citations: GuideCitation[] = [];
   for (const id of used) {
     const p = byId.get(id);
@@ -60,9 +79,35 @@ export function validateAnswer(answer: GroundedAnswer, evidence: Evidence[]) {
       `${s.text} ${s.evidenceIds.map((id) => `[${citations.findIndex((p) => p.id === id) + 1}]`).join(" ")}`,
   );
   return {
-    text: `**What the strategy says**\n\n${statements.join("\n\n")}${answer.suggestions.length ? `\n\n**What this could mean for you**\n\n${answer.suggestions.map((s) => `- ${s}`).join("\n")}\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.` : ""}${answer.clarification ? `\n\n${answer.clarification}` : ""}`,
+    text: `**What the strategy says**\n\n${statements.join("\n\n")}${navigationText(answer)}${answer.clarification ? `\n\n${answer.clarification}` : ""}`,
     citations,
   };
+}
+
+function navigationText(answer: GroundedAnswer) {
+  // Factual requests never gain an unsolicited personal plan.
+  if (answer.responseMode === "informational") return "";
+  const n = answer.navigation;
+  const sections: string[] = [];
+  if (n.fit) sections.push(`**Where you fit — interpretation**\n\n${n.fit}`);
+  if (answer.responseMode === "personal" && n.contributions.length)
+    sections.push(
+      `**What you could bring — potential contributions**\n\n${n.contributions
+        .slice(0, 3)
+        .map((s) => `- ${s}`)
+        .join("\n")}`,
+    );
+  if (n.recommendation)
+    sections.push(`**Suggested focus — interpretation**\n\n${n.recommendation}`);
+  if (answer.responseMode === "personal" && n.actions.length)
+    sections.push(
+      `**What you could do next — suggested actions**\n\n${n.actions
+        .slice(0, 5)
+        .map((s, i) => `${i + 1}. ${s}`)
+        .join("\n")}`,
+    );
+  if (n.uncertainty) sections.push(n.uncertainty);
+  return sections.length ? `\n\n${sections.join("\n\n")}` : "";
 }
 
 export function redactPersonalInfo(text: string) {

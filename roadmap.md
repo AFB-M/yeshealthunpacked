@@ -34,3 +34,8 @@
 - [x] Add anonymous protected streaming generation, validated citations and evidence boundaries
 - [x] Connect existing session-only chat with follow-ups, Stop, clear and error states
 - [x] Evaluate actual knowledge, institutional, practical, boundary and follow-up answers before activating live mode
+
+## Strategy navigator answer refinement
+- [x] Compare eight actual factual, personal, comparison and boundary answers before and after refinement
+- [x] Refine structured response behavior and contextual uncertainty without changing retrieval or chat design
+- [x] Test grounded interpretation, action sequences, citations, follow-ups and unchanged chat controls

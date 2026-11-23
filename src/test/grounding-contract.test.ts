@@ -19,7 +19,8 @@ const passage: Evidence = {
 const answer: GroundedAnswer = {
   supported: true,
   statements: [{ text: "The strategy proposes training.", evidenceIds: ["verified-4"] }],
-  suggestions: [],
+  responseMode: "informational",
+  navigation: { fit: "", contributions: [], recommendation: "", actions: [], uncertainty: "" },
   clarification: "",
 };
 describe("source-grounded answer boundaries", () => {
@@ -70,8 +71,93 @@ describe("source-grounded answer boundaries", () => {
     expect(
       redactPersonalInfo("I study medicine. Contact me at test@example.org or +234 800 123 4567"),
     ).toBe("I study medicine. Contact me at [email removed] or [phone removed]"));
-  it("labels practical suggestions separately from official statements", () =>
-    expect(
-      validateAnswer({ ...answer, suggestions: ["Explore mentorship."] }, [passage]).text,
-    ).toContain("**What this could mean for you**"));
+  it("keeps action plans out of informational responses", () => {
+    const result = validateAnswer(
+      { ...answer, navigation: { ...answer.navigation, actions: ["Draft a plan."] } },
+      [passage],
+    );
+    expect(result.text).not.toContain("Draft a plan.");
+  });
+  it("separates personal interpretation and limits suggested actions to five", () => {
+    const result = validateAnswer(
+      {
+        ...answer,
+        responseMode: "personal",
+        navigation: {
+          ...answer.navigation,
+          fit: "Objective 4 may suit your learning goals.",
+          contributions: ["A student's perspective."],
+          actions: [
+            "Choose an issue.",
+            "Read an evidence summary.",
+            "Draft a message.",
+            "Ask for feedback.",
+            "Revise it.",
+            "Extra action.",
+          ],
+        },
+      },
+      [passage],
+    );
+    expect(result.text).toContain("**Where you fit — interpretation**");
+    expect(result.text).toContain("5. Revise it.");
+    expect(result.text).not.toContain("Extra action.");
+    expect(result.citations[0]?.page).toBe("37");
+  });
+  it("allows a comparison recommendation without a forced action plan", () => {
+    const result = validateAnswer(
+      {
+        ...answer,
+        responseMode: "comparison",
+        navigation: {
+          ...answer.navigation,
+          recommendation: "Start with Objective 4 for research learning.",
+          actions: ["Unrequested plan."],
+        },
+      },
+      [passage],
+    );
+    expect(result.text).toContain("Start with Objective 4 for research learning.");
+    expect(result.text).not.toContain("Unrequested plan.");
+  });
+  it("does not add blanket caveats to ordinary suggested actions", () => {
+    const result = validateAnswer(
+      {
+        ...answer,
+        responseMode: "personal",
+        navigation: { ...answer.navigation, actions: ["Draft a one-page learning plan."] },
+      },
+      [passage],
+    );
+    expect(result.text).not.toContain("guaranteed opportunities or official commitments");
+  });
+  it("retains contextual uncertainty when programme access is unknown", () => {
+    const result = validateAnswer(
+      {
+        ...answer,
+        responseMode: "personal",
+        navigation: {
+          ...answer.navigation,
+          uncertainty: "The strategy does not confirm Nigerian recruitment is open.",
+        },
+      },
+      [passage],
+    );
+    expect(result.text).toContain("The strategy does not confirm Nigerian recruitment is open.");
+  });
+  it("rejects invented references in personal actions as well as official statements", () => {
+    const result = validateAnswer(
+      {
+        ...answer,
+        responseMode: "personal",
+        navigation: {
+          ...answer.navigation,
+          actions: ["Apply at https://invented.example/grants [99]."],
+        },
+      },
+      [passage],
+    );
+    expect(result.text).toBe(insufficientEvidence);
+    expect(result.citations).toEqual([]);
+  });
 });
