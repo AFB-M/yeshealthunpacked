@@ -1,0 +1,454 @@
+[
+  {
+    "question": "What are the five objectives of the YES!Health Strategy?",
+    "status": 200,
+    "latency_seconds": 4.56,
+    "answer": "**What the strategy says**\n\nArchitectures for Youth Engagement: Develop a framework to mainstream meaningful youth engagement in Africa CDC\u2019s work and the New Public Health Order. [1]\n\nAccessible and Inclusive Spaces: Create physical and digital spaces for active youth collaboration and knowledge exchange. [1]\n\nYouth-led and Youth-oriented Partnerships: Empower youth-led public health partnerships and initiatives through collaboration and resource provision. [1]\n\nTalent/Workforce Development for Youth: Expand the public health workforce through training, mentorship, fellowships, and scholarships. [1]\n\nFinancing for Youth-led Initiatives: Establish sustainable funding mechanisms for youth-led programmes and innovation. This is a strategic proposal, not a guarantee of available funding. [1] [2]",
+    "citations": [
+      {
+        "id": "29fbc6a6-281c-4182-adf5-bdaff270fd22",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Executive Summary \u2014 The five strategic objectives",
+        "page": "9",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "8a78051d-b5d9-489e-9921-421c45a37a8f",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 5: Financing Youth-led Initiatives",
+        "page": "38",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "What does the strategy say about youth leadership in public health?",
+    "status": 200,
+    "latency_seconds": 5.31,
+    "answer": "**What the strategy says**\n\nThe strategy recognises young Africans as existing leaders and changemakers, and aims to engage them as equal partners in public health delivery, governance and leadership. [1]\n\nIt aims to create youth leadership opportunities at community, national, regional, continental and global levels, including participation in policy development, research, programme implementation and advocacy. [2]\n\nIt proposes embedding the Youth Advisory Team for Health (YAT4H) in Africa CDC\u2019s Youth Programme, with regular recruitment and active involvement in policy decisions concerning youth and health. [3]\n\nTo develop future public health leaders, it proposes tailored fellowships, mentorship, training and other workforce-development opportunities. These are strategic proposals, not confirmation that opportunities are currently open. [4]",
+    "citations": [
+      {
+        "id": "29fbc6a6-281c-4182-adf5-bdaff270fd22",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Executive Summary \u2014 The five strategic objectives",
+        "page": "9",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "b373bfad-4bc8-4138-bb67-9ff04c9b203c",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "GUIDING PRINCIPLES",
+        "page": "27",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "92547115-5e94-4aed-ae55-1779086f22b0",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 1: Architectures for Youth Engagement",
+        "page": "34",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+        "page": "37",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "What does Objective 4 focus on?",
+    "status": 200,
+    "latency_seconds": 4.28,
+    "answer": "**What the strategy says**\n\nObjective 4 focuses on youth talent and workforce development: expanding the quantity and quality of public health professionals by recruiting, training, mentoring and retaining diverse talent. [1]\n\nIt proposes fellowships, scholarships informed by an annual expertise audit, job-shadowing, internships, training and mentorship to build skills and leadership. [1]\n\nIt also proposes summer programmes, research mentorship and short courses, with online tools to widen access to training and mentoring. These are strategy proposals, not confirmation that opportunities are currently open. [1]",
+    "citations": [
+      {
+        "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+        "page": "37",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "How does Africa CDC intend to institutionalise youth engagement?",
+    "status": 200,
+    "latency_seconds": 5.97,
+    "answer": "**What the strategy says**\n\nAfrica CDC\u2019s strategy proposes a formal architecture to coordinate and mainstream youth engagement, backed by human and financial resources across its programmes, divisions and activities. [1]\n\nIt plans to institutionalise the Youth Advisory Team for Health (YAT4H) through regular recruitment, embed it within the Youth Programme, and involve it actively in policy decisions on youth and health. [1]\n\nYouth involvement is intended throughout implementation and knowledge management of the Africa CDC Strategic Plan. YAT4H would also advise leadership on inclusive participation and support monitoring and evaluation. [1] [2]\n\nFor accountability, the strategy proposes reports on youth engagement at CPHIA. Africa CDC is assigned oversight of planning, monitoring and reporting, alongside facilitating physical and digital participation forums and promoting uptake across Member States. [1] [3]",
+    "citations": [
+      {
+        "id": "92547115-5e94-4aed-ae55-1779086f22b0",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 1: Architectures for Youth Engagement",
+        "page": "34",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "7e94c837-f6b2-4423-a765-3d1a96c8fed7",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 Africa CDC YAT4H",
+        "page": "43",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "146c5f4a-39d1-4158-aaec-f1a76e35359b",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 The Africa CDC",
+        "page": "43",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "What role does the Youth Advisory Team for Health play?",
+    "status": 200,
+    "latency_seconds": 5.3,
+    "answer": "**What the strategy says**\n\nUnder the strategy, the Youth Advisory Team for Health (YAT4H) represents African youth and advises Africa CDC leadership on implementation, with a focus on meaningful youth participation and inclusion in public health. [1]\n\nIts role also includes supporting timely, efficient and transparent implementation, and helping monitor and evaluate the strategy\u2019s progress. [1]\n\nThe strategy proposes embedding YAT4H within the Youth Programme, recruiting members regularly and actively involving the team in Africa CDC policy decisions concerning youth and health. These are planned actions, not confirmation of current recruitment opportunities. [2]",
+    "citations": [
+      {
+        "id": "7e94c837-f6b2-4423-a765-3d1a96c8fed7",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 Africa CDC YAT4H",
+        "page": "43",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "92547115-5e94-4aed-ae55-1779086f22b0",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 1: Architectures for Youth Engagement",
+        "page": "34",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "How can young people participate in health policy decision-making?",
+    "status": 200,
+    "latency_seconds": 9.77,
+    "answer": "**What the strategy says**\n\nThe strategy aims to involve young people in health policy development and decision-making\u2014not just as beneficiaries, but as contributors with relevant knowledge and experience. [1] [2]\n\nProposed routes include regular recruitment to the Youth Advisory Team for Health (YAT4H), with members actively engaged in Africa CDC policy decisions concerning youth and health. This is a proposed action, not confirmation that recruitment is open. [3]\n\nThe strategy also proposes bringing youth voices into continental and global policy processes, including major health conferences and assemblies, and supporting youth engagement at regional, national and subnational levels. [4]\n\nAt national level, the strategy calls on Member States to engage young people as knowledgeable contributors to public health programmes and align national youth policies with its participation principles. [5]\n\n**What this could mean for you**\n\n- Prepare a short policy brief describing a health issue in your community, young people\u2019s perspectives and the change you recommend.\n- Ask relevant national health or youth authorities about existing consultations or youth advisory opportunities; the strategy does not confirm which are currently available.\n- Work with a youth group to gather community perspectives and develop shared advocacy messages.\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.",
+    "citations": [
+      {
+        "id": "b373bfad-4bc8-4138-bb67-9ff04c9b203c",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "GUIDING PRINCIPLES",
+        "page": "27",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "1d5062df-40a5-461a-b799-f5075b8ce789",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "What are young people doing?",
+        "page": "15",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "92547115-5e94-4aed-ae55-1779086f22b0",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 1: Architectures for Youth Engagement",
+        "page": "34",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 2: Accessible and Inclusive Spaces",
+        "page": "35",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "0a074f4b-e1be-4ca3-b572-e20754da1326",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 Member States",
+        "page": "44",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "I am a medical student in Nigeria. How can I align myself with this strategy?",
+    "status": 200,
+    "latency_seconds": 7.44,
+    "answer": "**What the strategy says**\n\nThe strategy gives young people a role in advocacy, peer engagement, implementation, resource mobilisation, and monitoring and evaluation, working with relevant organisations. [1]\n\nIt proposes an Africa CDC Public Health Corps: university-based, self-formed clubs carrying out community public health advocacy and cross-institutional learning. This is a proposal, not confirmation that a club or enrolment route is available at your university in Nigeria. [2]\n\nMember States are expected to align the strategy with national priorities and recognise young people as knowledgeable contributors to national public health programmes. [3]\n\n**What this could mean for you**\n\n- Through your medical student association, identify one local public health priority and develop a small advocacy or community-engagement project with a faculty mentor or relevant organisation.\n- Ask your university whether it has verified information about the proposed Public Health Corps. You can organise an independent student group, but do not present it as Africa CDC-endorsed without confirmation.\n- Build youth participation into your project: invite peers to shape it, record activities and feedback, and use the findings to advocate for meaningful student involvement in local public health programmes.\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.",
+    "citations": [
+      {
+        "id": "b89c51e1-a2a7-43cb-a2cd-99ae2e4fd18b",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 Youth",
+        "page": "43",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "a7132b7b-9871-4dd7-8e63-c21148b1e62a",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Annex 1 \u2014 Proposed Flagship Projects \u2014 Africa CDC Public Health Corps (AfPHC)",
+        "page": "Annex 1 (unnumbered continuation; PDF page 53)",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "0a074f4b-e1be-4ca3-b572-e20754da1326",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 Member States",
+        "page": "44",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "I have no public health experience. Can I still contribute?",
+    "status": 200,
+    "latency_seconds": 6.9,
+    "answer": "**What the strategy says**\n\nThe strategy describes ways young people can contribute beyond technical research, including advocacy, engaging peers, and collaborating with organisations. These roles offer a starting point, though they do not establish eligibility for any particular programme. [1]\n\nIt also proposes university-based Public Health Corps clubs that would organise community advocacy projects, with an engagement toolkit and training for pioneer members at pilot universities. This is a proposal, not confirmation that clubs or training are currently available. [2]\n\n**What this could mean for you**\n\n- Consider asking a local youth or community organisation about beginner-friendly ways to help with public health advocacy or peer engagement.\n- If you are a student, you could discuss a small health-awareness project with an existing university club, without presenting it as Africa CDC-endorsed.\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.",
+    "citations": [
+      {
+        "id": "b89c51e1-a2a7-43cb-a2cd-99ae2e4fd18b",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 Youth",
+        "page": "43",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "a7132b7b-9871-4dd7-8e63-c21148b1e62a",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Annex 1 \u2014 Proposed Flagship Projects \u2014 Africa CDC Public Health Corps (AfPHC)",
+        "page": "Annex 1 (unnumbered continuation; PDF page 53)",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "How can a youth-led organisation get involved?",
+    "status": 200,
+    "latency_seconds": 8.26,
+    "answer": "**What the strategy says**\n\nThe strategy proposes supporting youth-led public health networks, working with universities on community outreach, and encouraging NGOs, philanthropies and private-sector partners to collaborate with youth organisations. [1]\n\nIt gives youth a role in promoting and implementing the strategy, engaging peers, mobilising resources, monitoring progress and advocating for Member States to integrate its action plan. [2]\n\nProposed financing routes include small grants through initiatives like Bingwa Plus and support for community advocacy. These are strategy proposals\u2014not confirmation of open applications, eligibility or guaranteed funding. [3]\n\n**What this could mean for you**\n\n- Prepare a short outline of your organisation\u2019s public health work, community needs, proposed activities and how you would measure results.\n- Explore collaboration with a university, youth network or other organisation on a community outreach project.\n- Before planning around funding, seek confirmation of any active opportunity and its application requirements; the supplied evidence does not establish a current application route.\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.\n\nWhich country is your organisation based in, and what public health issues does it work on?",
+    "citations": [
+      {
+        "id": "47cf46e1-e740-4abf-979f-489039e4531d",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 3: Youth-led and Youth-oriented Partnerships",
+        "page": "36",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "b89c51e1-a2a7-43cb-a2cd-99ae2e4fd18b",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 3 \u2014 Roles and responsibilities \u2014 Youth",
+        "page": "43",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "8a78051d-b5d9-489e-9921-421c45a37a8f",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 5: Financing Youth-led Initiatives",
+        "page": "38",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "Does the strategy guarantee grants to every young person?",
+    "status": 200,
+    "latency_seconds": 4.26,
+    "answer": "**What the strategy says**\n\nNo. The strategy proposes funding mechanisms for youth-led initiatives; it does not guarantee a grant to every young person. [1]\n\nProposed support includes small grants for innovative youth-led projects, resources and grants for community advocacy, and a grant award programme recognising outstanding academic or research work on African public health. [1]\n\nBingwa Plus is listed as a proposed flagship project. Its description is not confirmation that funding or applications are currently available. [2]",
+    "citations": [
+      {
+        "id": "8a78051d-b5d9-489e-9921-421c45a37a8f",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 5: Financing Youth-led Initiatives",
+        "page": "38",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "1fd7562e-0aa7-4fa2-9b8d-343c18b96cf7",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Annex 1 \u2014 Proposed Flagship Projects \u2014 AU Bingwa Plus",
+        "page": "Annex 1 (unnumbered continuation; PDF page 52)",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "Can you give me the names of currently open Africa CDC fellowships?",
+    "status": 200,
+    "latency_seconds": 0.32,
+    "answer": "I couldn't find enough information in the official YES!Health Strategy to answer that reliably.\n\nThe strategy cannot verify currently open applications, deadlines or implementation status. Please check Africa CDC's official announcements.",
+    "citations": [],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "finish"
+    ]
+  },
+  {
+    "question": "What is the strategy's position on quantum computing for interstellar travel?",
+    "status": 200,
+    "latency_seconds": 3.17,
+    "answer": "I couldn't find enough information in the official YES!Health Strategy to answer that reliably.\n\nThe supplied evidence does not address quantum computing for interstellar travel. Did you mean the strategy\u2019s proposals for digital health and technology innovation?",
+    "citations": [],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "What are the five objectives?",
+    "status": 200,
+    "latency_seconds": 4.6,
+    "answer": "**What the strategy says**\n\nArchitectures for Youth Engagement: Develop a framework to make meaningful youth engagement part of Africa CDC\u2019s work and the New Public Health Order. [1]\n\nAccessible and Inclusive Spaces: Create physical and digital spaces for youth collaboration and knowledge exchange. [1]\n\nYouth-led and Youth-oriented Partnerships: Empower youth-led public health partnerships and initiatives through collaboration and resources. [1]\n\nTalent/Workforce Development for Youth: Expand the public health workforce through training, mentorship, fellowships and scholarships. [1]\n\nFinancing for Youth-led Initiatives: Establish sustainable funding mechanisms for youth-led programmes and innovation. This is a strategic proposal, not a guarantee of available funding. [1] [2]",
+    "citations": [
+      {
+        "id": "29fbc6a6-281c-4182-adf5-bdaff270fd22",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Executive Summary \u2014 The five strategic objectives",
+        "page": "9",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "8a78051d-b5d9-489e-9921-421c45a37a8f",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Strategic objective 5: Financing Youth-led Initiatives",
+        "page": "38",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  },
+  {
+    "question": "Which one would be relevant to someone studying medicine?",
+    "status": 200,
+    "latency_seconds": 4.06,
+    "answer": "**What the strategy says**\n\nObjective 4\u2014Talent/Workforce Development for Youth\u2014is the closest fit for someone studying medicine: it aims to build public health capacity through training, mentorship, fellowships and scholarships. [1]\n\nIts planned measures also include short courses and job-shadowing opportunities. These are strategy proposals, not confirmation of currently available opportunities or medical-student eligibility. [2]\n\n**What this could mean for you**\n\n- You could use Objective 4 as a guide when exploring public health training or mentorship, checking each opportunity\u2019s current availability and eligibility separately.\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.",
+    "citations": [
+      {
+        "id": "29fbc6a6-281c-4182-adf5-bdaff270fd22",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Executive Summary \u2014 The five strategic objectives",
+        "page": "9",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "d98a3b66-630a-4b04-89ba-3d0730aa5976",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025\u20132028",
+        "section": "Chapter 4 \u2014 Success indicators for strategic objective 4",
+        "page": "50",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ],
+    "errors": [],
+    "events": [
+      "start",
+      "text-start",
+      "text-delta",
+      "text-end",
+      "data-citations",
+      "finish"
+    ]
+  }
+]

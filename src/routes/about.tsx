@@ -5,7 +5,7 @@ export const Route = createFileRoute("/about")({
   head: () =>
     pageHead(
       "About the platform",
-      "Learn about the independent YES!Health Unpacked prototype, its youth-focused purpose and transparent use of sample AI guidance.",
+      "Learn about the independent YES!Health Unpacked platform, its youth-focused purpose and source-grounded AI guidance.",
     ),
   component: About,
 });
@@ -67,21 +67,22 @@ function About() {
           </a>
           <h2>A transparent approach to AI</h2>
           <p>
-            The AI Guide currently returns prepared sample responses. It is not connected to a live
-            language model or strategy knowledge base. The pathway uses simple frontend matching
-            rules, and does not run an AI model. Source references are labelled as samples;
-            unverified page numbers are never presented as evidence.
+            The AI Guide retrieves verified passages from the official strategy and generates
+            source-grounded explanations. Its clickable references preserve the document's printed
+            page labels. The pathway still uses simple matching rules, not an AI model.
           </p>
           <p>
-            A future version could retrieve verified passages from the strategy and provide
-            source-grounded explanations. Any AI-generated recommendations would remain exploratory
-            guidance, not official recruitment, appointments, endorsements or medical advice.
+            When the strategy does not provide enough evidence, the Guide says so. AI-generated
+            recommendations remain exploratory guidance, not official recruitment, appointments,
+            endorsements or medical advice.
           </p>
           <h2>Your information stays with you</h2>
           <p>
             No account is required. Personalisation is optional. Pathway responses are saved only in
-            your browser where storage is available. The sample conversation lasts for the current
-            page session and is not sent to a server.
+            your browser where storage is available. Conversations last for the current page
+            session; a limited recent history is sent securely for AI processing, not saved as a
+            conversation record. Avoid sharing sensitive personal information. Contact details are
+            removed before processing where recognisable.
           </p>
           <h2>No invented opportunities</h2>
           <p>

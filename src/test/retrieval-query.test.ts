@@ -28,7 +28,7 @@ describe("targeted retrieval vocabulary", () => {
       retrievalKeywords("How can young people participate in health policy decision-making?"),
     ).toBe("policy decision making");
   });
-  it("keeps the AI Guide in demo mode throughout retrieval improvement", () => {
-    expect(guideMode).toBe("demo");
+  it("activates the explicitly authorised grounded Guide after evaluation", () => {
+    expect(guideMode).toBe("live");
   });
 });

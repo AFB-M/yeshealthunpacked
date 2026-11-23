@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      guide_request_limits: {
+        Row: {
+          key: string
+          requests: number
+          window_start: string
+        }
+        Insert: {
+          key: string
+          requests?: number
+          window_start?: string
+        }
+        Update: {
+          key?: string
+          requests?: number
+          window_start?: string
+        }
+        Relationships: []
+      }
+      guide_safety_state: {
+        Row: {
+          key: string
+          message: string | null
+          status: number | null
+          updated_at: string
+        }
+        Insert: {
+          key: string
+          message?: string | null
+          status?: number | null
+          updated_at?: string
+        }
+        Update: {
+          key?: string
+          message?: string | null
+          status?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       knowledge_chunks: {
         Row: {
           chunk_index: number
@@ -167,6 +206,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      claim_guide_request: { Args: { bucket: string }; Returns: boolean }
       match_knowledge_chunks: {
         Args: {
           filter_objective?: number

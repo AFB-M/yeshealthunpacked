@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, BookOpen, Leaf, RotateCcw, Send, Info } from "lucide-react";
+import { ArrowUpRight, BookOpen, Leaf, RotateCcw, Info } from "lucide-react";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
 import { Button } from "@/components/ui/button";
 import {
   Conversation,
@@ -16,7 +18,8 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { pageHead } from "@/data/strategy";
-import { askGuide } from "@/services/guide";
+import { guideMode } from "@/services/guide";
+import type { GuideCitation } from "@/services/grounding-contract";
 export const Route = createFileRoute("/ask")({
   validateSearch: (s: Record<string, unknown>): { context: string | undefined } => ({
     context: typeof s["context"] === "string" ? s["context"].slice(0, 500) : undefined,
@@ -24,7 +27,7 @@ export const Route = createFileRoute("/ask")({
   head: () =>
     pageHead(
       "YES!Health AI Guide",
-      "Ask sample questions about YES!Health and explore your place in Africa’s public health future with a transparent demonstration guide.",
+      "Ask source-grounded questions about the YES!Health Strategy, explore its objectives and understand how they relate to you.",
     ),
   component: Ask,
 });
@@ -35,38 +38,51 @@ const starters = [
   "What does YES!Health say about youth-led initiatives?",
   "How can I get involved in public health?",
 ];
-type ChatMessage = { id: number; role: "user" | "assistant"; text: string; reference?: string };
 function Ask() {
   const { context } = Route.useSearch();
-  const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [busy, setBusy] = useState(false);
+  const [activeContext, setActiveContext] = useState(context);
   const [input, setInput] = useState("");
-  const request = useRef(0);
+  const textarea = useRef<HTMLTextAreaElement>(null);
+  const { messages, status, error, sendMessage, stop, setMessages, clearError } = useChat({
+    transport: new DefaultChatTransport({
+      api: "/api/guide",
+      body: activeContext ? { context: activeContext } : {},
+      fetch: async (input, init) => {
+        const response = await fetch(input, init);
+        if (!response.ok) {
+          const body = (await response.json().catch(() => ({}))) as { message?: string };
+          throw new Error(
+            body.message ?? "The Guide couldn't connect. Please try a fresh request.",
+          );
+        }
+        return response;
+      },
+    }),
+  });
+  const busy = status === "submitted" || status === "streaming";
+  useEffect(() => {
+    if (!busy) textarea.current?.focus();
+  }, [busy]);
   useEffect(
     () => () => {
-      request.current++;
+      void stop();
     },
-    [],
+    [stop],
   );
-  const send = async (text: string) => {
+  const send = (text: string) => {
     if (!text.trim() || busy) return;
-    const token = ++request.current;
+    clearError();
     setInput("");
-    setMessages((m) => [...m, { id: token * 2, role: "user", text: text.trim() }]);
-    setBusy(true);
-    const reply = await askGuide(text, context);
-    if (request.current !== token) return;
-    setMessages((m) => [
-      ...m,
-      { id: token * 2 + 1, role: "assistant", text: reply.text, reference: reply.reference },
-    ]);
-    setBusy(false);
+    void sendMessage({ text: text.trim() });
+    textarea.current?.focus();
   };
   const reset = () => {
-    request.current++;
+    void stop();
     setMessages([]);
+    setActiveContext(undefined);
     setInput("");
-    setBusy(false);
+    clearError();
+    textarea.current?.focus();
   };
   return (
     <main className="chat-page">
@@ -92,13 +108,15 @@ function Ask() {
       <div className="notice">
         <Info className="size-4" />
         <span>
-          Demo guide · Prepared sample responses, not a live AI or connected knowledge base.
+          {guideMode === "live"
+            ? "Grounded in the official YES!Health Strategy · Check the cited sources."
+            : "Source-grounded Guide · Verification in progress."}
         </span>
       </div>
-      {context && (
+      {activeContext && (
         <div className="notice context-banner">
           <BookOpen className="size-4" />
-          <span>{context}</span>
+          <span>{activeContext}</span>
         </div>
       )}
       <Conversation className="chat-conversation">
@@ -126,13 +144,41 @@ function Ask() {
             messages.map((m) => (
               <Message key={m.id} from={m.role}>
                 <MessageContent className={m.role === "user" ? "chat-user" : "chat-response"}>
-                  {m.role === "assistant" ? <MessageResponse>{m.text}</MessageResponse> : m.text}
+                  {m.parts.map((part, index) =>
+                    part.type === "text" ? (
+                      m.role === "assistant" ? (
+                        <MessageResponse key={index}>{part.text}</MessageResponse>
+                      ) : (
+                        <span key={index}>{part.text}</span>
+                      )
+                    ) : part.type === "reasoning" ? (
+                      <details key={index} className="text-sm text-muted-foreground mb-3">
+                        <summary>Reviewing the strategy</summary>
+                        <MessageResponse>{part.text}</MessageResponse>
+                      </details>
+                    ) : null,
+                  )}
                 </MessageContent>
-                {m.reference && (
-                  <span className="chat-reference">
-                    <BookOpen className="size-3 shrink-0" />
-                    {m.reference}
-                  </span>
+                {m.parts.map((part, index) =>
+                  part.type === "data-citations" ? (
+                    <div key={index} className="chat-reference flex-col items-start gap-2">
+                      {(part.data as GuideCitation[]).map((citation, i) => (
+                        <a
+                          key={citation.id}
+                          href={citation.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-start gap-2 underline underline-offset-2"
+                        >
+                          <BookOpen className="size-3 shrink-0 mt-1" />
+                          <span>
+                            [{i + 1}] {citation.title} · {citation.section} ·{" "}
+                            {/^\d/.test(citation.page) ? `p. ${citation.page}` : citation.page}
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  ) : null,
                 )}
               </Message>
             ))
@@ -140,33 +186,43 @@ function Ask() {
           {busy && (
             <Message from="assistant">
               <MessageContent>
-                <Shimmer>Preparing sample guidance…</Shimmer>
+                <Shimmer>Reviewing strategy evidence…</Shimmer>
               </MessageContent>
             </Message>
           )}
         </ConversationContent>
         <ConversationScrollButton />
       </Conversation>
+      {error && (
+        <div role="alert" className="notice text-destructive">
+          {error.message}
+        </div>
+      )}
       <PromptInput className="chat-composer" onSubmit={({ text }) => send(text)}>
         <PromptInputTextarea
           placeholder="What would you like to understand about YES!Health?"
           aria-label="Message the YES!Health Guide"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          ref={textarea}
+          autoFocus
+          maxLength={2000}
         />
         <PromptInputFooter className="justify-between">
           <span className="text-xs text-muted-foreground">A little curiosity goes a long way.</span>
           <PromptInputSubmit
-            status={busy ? "submitted" : "ready"}
-            disabled={busy || !input.trim()}
-            aria-label="Send message"
-          >
-            <Send className="size-4" />
-          </PromptInputSubmit>
+            status={status}
+            disabled={!busy && !input.trim()}
+            onStop={() => {
+              void stop();
+              textarea.current?.focus();
+            }}
+            aria-label={busy ? "Stop response" : "Send message"}
+          />
         </PromptInputFooter>
       </PromptInput>
       <p className="chat-disclaimer">
-        Sample guidance may be incomplete. Refer to the official strategy. Not medical advice or an
+        AI guidance may be incomplete. Refer to the cited strategy. Not medical advice or an
         official Africa CDC service.
       </p>
     </main>

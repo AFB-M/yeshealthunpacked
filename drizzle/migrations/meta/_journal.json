@@ -22,6 +22,13 @@
       "when": 1795387595577,
       "tag": "0002_balance_hybrid_evidence_ranking",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795412424544,
+      "tag": "0003_anonymous_guide_safety_controls",
+      "breakpoints": true
     }
   ]
 }

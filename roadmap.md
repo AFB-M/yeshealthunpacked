@@ -22,9 +22,15 @@
 - [x] Ingest attached official strategy PDF, extract all 54 pages and preserve printed references
 - [x] Register source, embed 75 semantic chunks and populate five objectives without duplicates
 - [x] Execute ten retrieval questions and document passages, references and weaknesses
-- [ ] Grounded answer step and switch guide to live mode (intentionally deferred; user requested demo mode)
+- [x] Grounded answer step and switch guide to live mode (explicitly authorised and end-to-end evaluated)
 
 ## Retrieval quality improvement
 - [x] Inspect all original results and institutional passages against live stored metadata
 - [x] Implement justified targeted ranking improvements without re-ingestion or guide activation
 - [x] Compare original ten and five focused queries, test filters, and document remaining limitations
+
+## Grounded AI Guide RAG V1
+- [x] Reuse hybrid retrieval with targeted policy and stakeholder context coverage
+- [x] Add anonymous protected streaming generation, validated citations and evidence boundaries
+- [x] Connect existing session-only chat with follow-ups, Stop, clear and error states
+- [x] Evaluate actual knowledge, institutional, practical, boundary and follow-up answers before activating live mode

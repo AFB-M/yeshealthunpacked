@@ -15,6 +15,7 @@ import { Route as AskRouteImport } from './routes/ask'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as PathwayRouteImport } from './routes/pathway'
+import { Route as ApiGuideRouteImport } from './routes/api/guide'
 import { Route as ExploreIndexRouteImport } from './routes/explore.index'
 import { Route as ExploreObjectiveRouteImport } from './routes/explore.$objective'
 
@@ -48,6 +49,11 @@ const PathwayRoute = PathwayRouteImport.update({
   path: '/pathway',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGuideRoute = ApiGuideRouteImport.update({
+  id: '/api/guide',
+  path: '/api/guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreIndexRoute = ExploreIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/explore': typeof ExploreRouteWithChildren
   '/opportunities': typeof OpportunitiesRoute
   '/pathway': typeof PathwayRoute
+  '/api/guide': typeof ApiGuideRoute
   '/explore/$objective': typeof ExploreObjectiveRoute
   '/explore/': typeof ExploreIndexRoute
 }
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/ask': typeof AskRoute
   '/opportunities': typeof OpportunitiesRoute
   '/pathway': typeof PathwayRoute
+  '/api/guide': typeof ApiGuideRoute
   '/explore/$objective': typeof ExploreObjectiveRoute
   '/explore': typeof ExploreIndexRoute
 }
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/explore': typeof ExploreRouteWithChildren
   '/opportunities': typeof OpportunitiesRoute
   '/pathway': typeof PathwayRoute
+  '/api/guide': typeof ApiGuideRoute
   '/explore/$objective': typeof ExploreObjectiveRoute
   '/explore/': typeof ExploreIndexRoute
 }
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/opportunities'
     | '/pathway'
+    | '/api/guide'
     | '/explore/$objective'
     | '/explore/'
   fileRoutesByTo: FileRoutesByTo
@@ -107,6 +117,7 @@ export interface FileRouteTypes {
     | '/ask'
     | '/opportunities'
     | '/pathway'
+    | '/api/guide'
     | '/explore/$objective'
     | '/explore'
   id:
@@ -117,6 +128,7 @@ export interface FileRouteTypes {
     | '/explore'
     | '/opportunities'
     | '/pathway'
+    | '/api/guide'
     | '/explore/$objective'
     | '/explore/'
   fileRoutesById: FileRoutesById
@@ -128,6 +140,7 @@ export interface RootRouteChildren {
   ExploreRoute: typeof ExploreRouteWithChildren
   OpportunitiesRoute: typeof OpportunitiesRoute
   PathwayRoute: typeof PathwayRoute
+  ApiGuideRoute: typeof ApiGuideRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PathwayRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/guide': {
+      id: '/api/guide'
+      path: '/api/guide'
+      fullPath: '/api/guide'
+      preLoaderRoute: typeof ApiGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore/': {
       id: '/explore/'
       path: '/'
@@ -211,6 +231,7 @@ const rootRouteChildren: RootRouteChildren = {
   ExploreRoute: ExploreRouteWithChildren,
   OpportunitiesRoute: OpportunitiesRoute,
   PathwayRoute: PathwayRoute,
+  ApiGuideRoute: ApiGuideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

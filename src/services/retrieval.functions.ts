@@ -1,29 +1,19 @@
 import { createServerFn } from "@tanstack/react-start";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "@/integrations/supabase/types";
-import { EMBEDDING_MODEL, orderedEmbeddings } from "./embedding-contract";
-import { retrievalKeywords } from "./retrieval-query";
+import { createKnowledgeClient, searchKnowledge } from "./knowledge.server";
+import { checkGuideAccess, guardedGatewayFetch } from "./guide-guard.server";
+import { getRequest } from "@tanstack/react-start/server";
 
 // Must match the knowledge_chunks.embedding column (3072 dims).
 export { EMBEDDING_MODEL } from "./embedding-contract";
 
 function publicClient() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) => {
-        const h = new Headers(init?.headers);
-        if (key.startsWith("sb_") && h.get("Authorization") === `Bearer ${key}`)
-          h.delete("Authorization");
-        h.set("apikey", key);
-        return fetch(input, { ...init, headers: h });
-      },
-    },
-  });
+  const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
+  const url = process.env["SUPABASE_URL"];
+  if (!key || !url) throw new Error("Strategy knowledge access is not configured.");
+  return createKnowledgeClient(url, key);
 }
 
-/** Reports whether any verified, embedded knowledge exists. Drives demo vs live mode. */
+/** Reports available verified knowledge; does not activate the Guide. */
 export const getKnowledgeStatus = createServerFn({ method: "GET" }).handler(async () => {
   const { count, error } = await publicClient()
     .from("knowledge_chunks")
@@ -41,31 +31,19 @@ export const retrieveChunks = createServerFn({ method: "POST" })
     objective: i.objective,
   }))
   .handler(async ({ data }) => {
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/embeddings", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${process.env["LOVABLE_API_KEY"]}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ model: EMBEDDING_MODEL, input: data.query }),
-    });
-    if (!res.ok) {
-      const errorBody = (await res.json().catch(() => ({}))) as {
-        message?: string;
-        error?: { message?: string };
-      };
-      throw new Error(
-        errorBody.error?.message ?? errorBody.message ?? `Embedding failed (${res.status})`,
-      );
-    }
-    const embedding = orderedEmbeddings(await res.json(), 1)[0];
-    if (!embedding) throw new Error("No embedding returned");
-    const { data: rows, error } = await publicClient().rpc("match_knowledge_chunks_hybrid", {
-      query_embedding: JSON.stringify(embedding),
-      query_keywords: retrievalKeywords(data.query),
-      match_count: data.topK,
-      ...(data.objective ? { filter_objective: data.objective } : {}),
-    });
-    if (error) throw new Error(error.message);
-    return rows ?? [];
+    const apiKey = process.env["LOVABLE_API_KEY"];
+    if (!apiKey) throw new Error("Strategy search is not configured.");
+    if (!data.query.trim()) throw new Error("Please enter a question.");
+    const request = getRequest();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await checkGuideAccess(supabaseAdmin, request, apiKey);
+    return searchKnowledge(
+      publicClient(),
+      data.query,
+      apiKey,
+      guardedGatewayFetch(supabaseAdmin),
+      request.signal,
+      data.topK,
+      data.objective,
+    );
   });

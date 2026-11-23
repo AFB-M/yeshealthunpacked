@@ -1,0 +1,46 @@
+[
+  {
+    "question": "I am a medical student in Nigeria. How can I align myself with this strategy?",
+    "status": 200,
+    "latency_seconds": 8.97,
+    "answer": "**What the strategy says**\n\nStrategic objective 4 focuses on developing the public health workforce. It proposes fellowships, job-shadowing, internships, mentorship, short courses and online learning for young people; these are planned actions, not confirmation of currently available opportunities. [1]\n\nThe strategy asks young people to promote it, engage peers, collaborate with relevant organisations, and contribute to implementation, monitoring and evaluation. [2]\n\nThe proposed Africa CDC Public Health Corps would consist of university clubs organising community public health advocacy projects and exchanging learning across institutions. The proposal does not establish that a club or application route is currently available in Nigeria. [3]\n\n**What this could mean for you**\n\n- As a medical student, you could use objective 4 as your closest-fit starting point: identify a public health skill you want to develop and seek relevant mentorship or learning through your university. This is a suggested alignment, not an official assignment.\n- Work with an existing student association or youth-led organisation on a small public health advocacy project. Involve peers in planning and record participation, feedback and lessons learned.\n- Discuss the proposed Public Health Corps model with your university. Before presenting any club as Africa CDC-affiliated, seek confirmation of the programme’s status and endorsement requirements; the supplied evidence does not confirm Nigerian access.\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.",
+    "citations": [
+      {
+        "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+        "page": "37",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "b89c51e1-a2a7-43cb-a2cd-99ae2e4fd18b",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "section": "Chapter 3 — Roles and responsibilities — Youth",
+        "page": "43",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      },
+      {
+        "id": "a7132b7b-9871-4dd7-8e63-c21148b1e62a",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "section": "Annex 1 — Proposed Flagship Projects — Africa CDC Public Health Corps (AfPHC)",
+        "page": "Annex 1 (unnumbered continuation; PDF page 53)",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ]
+  },
+  {
+    "question": "Which one would be relevant to someone studying medicine?",
+    "status": 200,
+    "latency_seconds": 4.29,
+    "answer": "**What the strategy says**\n\nObjective 4, Talent/Workforce Development for Youth, aims to expand and strengthen the public health workforce by recruiting, training, mentoring and retaining diverse talents. [1]\n\nIts proposed actions include fellowships, scholarships, job-shadowing, internships, mentorship and short courses. These are strategy proposals, not confirmation of currently available opportunities or eligibility. [1]\n\n**What this could mean for you**\n\n- For someone studying medicine, Objective 4 looks like the closest fit—particularly if you want to develop public health, research or leadership skills.\n\nThese are practical suggestions, not guaranteed opportunities or official commitments.",
+    "citations": [
+      {
+        "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+        "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+        "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+        "page": "37",
+        "url": "https://youth.africacdc.org/yeshealth-strategy/"
+      }
+    ]
+  }
+]
