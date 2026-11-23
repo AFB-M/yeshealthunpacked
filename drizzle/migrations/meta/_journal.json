@@ -29,6 +29,13 @@
       "when": 1795412424544,
       "tag": "0003_anonymous_guide_safety_controls",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795413212557,
+      "tag": "0004_restrict_objectives_to_verified_sources",
+      "breakpoints": true
     }
   ]
 }
