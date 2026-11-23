@@ -1,0 +1,97 @@
+{
+  "first_title": "Code a Clearer Path to Public Health Learning",
+  "revised_title": "Low-Bandwidth Learning, Youth-Led by Design",
+  "regenerated_result": {
+    "title": "Low-Bandwidth Learning, Youth-Led by Design",
+    "explanation": "Your software development background can support accessible health education without building an AI prototype. As an independent strategy navigator, YES!Health Unpacked suggests a practical route: design a lightweight session kit that youth groups in Kenya could adapt, while you learn public health communication fundamentals.",
+    "alignments": [
+      {
+        "objective": 2,
+        "title": "Accessible and Inclusive Spaces",
+        "why": "Your focus on low-bandwidth sessions directly supports participation by young people who may struggle with data-heavy formats.",
+        "direction": "Facilitate accessible physical and digital spaces for youth engagement, and establish digital platforms and communication channels for knowledge exchange.",
+        "citations": [
+          {
+            "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+            "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+            "section": "Strategic objective 2: Accessible and Inclusive Spaces",
+            "page": "35",
+            "url": "https://youth.africacdc.org/yeshealth-strategy/"
+          }
+        ]
+      },
+      {
+        "objective": 3,
+        "title": "Youth-led and Youth-oriented Partnerships",
+        "why": "Designing with youth groups, rather than delivering a stand-alone technology product, fits your aspiration to help others run education sessions.",
+        "direction": "Support youth-led networks and community outreach projects through collaboration with universities and multisectoral stakeholders.",
+        "citations": [
+          {
+            "id": "47cf46e1-e740-4abf-979f-489039e4531d",
+            "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+            "section": "Strategic objective 3: Youth-led and Youth-oriented Partnerships",
+            "page": "36",
+            "url": "https://youth.africacdc.org/yeshealth-strategy/"
+          }
+        ]
+      },
+      {
+        "objective": 4,
+        "title": "Talent and Workforce Development",
+        "why": "With software experience but no formal public health background, learning how health education is developed would complement your technical contribution.",
+        "direction": "Use online tools and audiovisual learning materials to broaden youth access to training and mentorship.",
+        "citations": [
+          {
+            "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+            "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+            "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+            "page": "37",
+            "url": "https://youth.africacdc.org/yeshealth-strategy/"
+          }
+        ]
+      }
+    ],
+    "contributions": [
+      "Create a text-first, downloadable session template that works offline and avoids mandatory video.",
+      "Turn checked health education material into a lightweight facilitator pack, preserving its meaning and source.",
+      "Document download size, offline usability and accessibility barriers so youth facilitators can choose suitable formats."
+    ],
+    "development": [
+      {
+        "area": "Public health communication",
+        "why": "Learn to preserve accuracy when simplifying material, rather than authoring clinical guidance."
+      },
+      {
+        "area": "Accessible session design",
+        "why": "Explore readable layouts, audio transcripts and alternatives for participants without reliable connectivity."
+      },
+      {
+        "area": "Youth co-design and evaluation",
+        "why": "Learn to test usability with facilitators without collecting identifiable health information."
+      }
+    ],
+    "actions": [
+      "Draft a one-page brief for a short youth health education session: intended audience, connectivity constraints, accessibility options and a clear non-clinical scope.",
+      "Check whether a youth group in your Kenyan context exists and welcomes design support. If so, ask about preferred formats and facilitation barriers; produce a requirements checklist without requesting personal health stories.",
+      "Select existing checked health education material and build a text-first session pack with discussion prompts, source details and an offline printable version.",
+      "Test the pack offline and under slow connectivity. If willing reviewers are available, request usability feedback; produce a revised pack and a short accessibility checklist."
+    ],
+    "startingPoint": "Start with objective 2: make participation easier, not technology heavier. Draft the one-page brief for your first low-bandwidth session kit.",
+    "uncertainty": "",
+    "resources": []
+  },
+  "minimal_title": "Start Small: A Student Voice in Health",
+  "runtime_errors": [],
+  "checks": [
+    "input through real generation",
+    "citations",
+    "profile preserved on edit",
+    "regeneration uses changed aspiration",
+    "reset clears",
+    "session reload restores",
+    "minimal Student alone",
+    "simulated 503 retains input",
+    "Stop",
+    "mobile no overflow"
+  ]
+}

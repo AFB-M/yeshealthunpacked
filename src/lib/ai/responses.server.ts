@@ -1,6 +1,7 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { streamText, Output, type ModelMessage } from "ai";
 import { answerSchema } from "@/services/grounding-contract";
+import type { z } from "zod";
 
 import {
   createLovableAiGatewayRunIdFetch,
@@ -11,6 +12,24 @@ export function createResponsesCall(
   request: Request,
   config: { baseURL: string; apiKey: string; model: string },
   messages: ModelMessage[],
+  instructions?: string,
+  guardedFetch?: typeof fetch,
+) {
+  return createStructuredResponsesCall(
+    request,
+    config,
+    messages,
+    answerSchema,
+    instructions,
+    guardedFetch,
+  );
+}
+
+export function createStructuredResponsesCall<T extends z.ZodTypeAny>(
+  request: Request,
+  config: { baseURL: string; apiKey: string; model: string },
+  messages: ModelMessage[],
+  schema: T,
   instructions?: string,
   guardedFetch?: typeof fetch,
 ) {
@@ -27,7 +46,7 @@ export function createResponsesCall(
     // AI SDK 6 lacks `instructions`: rename this key to `system` there.
     ...(instructions ? { instructions } : {}),
     messages,
-    output: Output.object({ schema: answerSchema }),
+    output: Output.object({ schema }),
     maxOutputTokens: 2400,
     maxRetries: 0,
     abortSignal: request.signal,

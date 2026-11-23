@@ -1,217 +1,344 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
-  Compass,
   Info,
   LoaderCircle,
   RotateCcw,
   MessageCircle,
+  Pencil,
+  Square,
+  BookOpen,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import {
-  backgroundOptions,
-  interestOptions,
-  skillOptions,
-  contributionOptions,
-  countries,
-  emptyProfile,
-  matchObjectives,
-  parseProfile,
-  pageHead,
-  strategyUrl,
-  type Profile,
-} from "@/data/strategy";
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { pageHead, objectives } from "@/data/strategy";
+import {
+  pathwayCountries,
+  pathwayRoles,
+  pathwayInterests,
+  pathwayContributions,
+} from "@/data/pathway";
+import {
+  newPathwayProfile,
+  pathwayProfileSchema,
+  pathwayResultSchema,
+  type PathwayProfile,
+  type PathwayResult,
+} from "@/services/pathway-contract";
 export const Route = createFileRoute("/pathway")({
   head: () =>
     pageHead(
       "Discover my pathway",
-      "Connect your background, skills and interests to possible ways of participating in Africa’s public health future.",
+      "Discover a personalized, source-grounded starting point for your contribution to youth health in Africa.",
     ),
   component: Pathway,
 });
-const steps = ["Country", "Background", "Interests", "Skills", "Contribution"];
+const steps = ["Your context", "Your interests", "Your experience", "Your contribution"];
+const sessionKey = "yes-health-pathway-session-v1";
 function Pathway() {
-  const [profile, setProfile] = useState<Profile>(emptyProfile);
-  const [step, setStep] = useState(-1);
-  const [ready, setReady] = useState(false);
+  const [profile, setProfile] = useState<PathwayProfile>(newPathwayProfile);
+  const [step, setStep] = useState(0);
+  const [result, setResult] = useState<PathwayResult | null>(null);
+  const [showResult, setShowResult] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState(false);
+  const [status, setStatus] = useState("Connecting your interests to possibilities…");
+  const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
+  const abort = useRef<AbortController | null>(null);
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("yes-health-profile");
-      const parsed = saved ? parseProfile(saved) : null;
-      if (parsed) setProfile(parsed);
+      const raw = sessionStorage.getItem(sessionKey);
+      if (raw) {
+        const saved = JSON.parse(raw);
+        const p = pathwayProfileSchema.safeParse(saved.profile);
+        if (p.success) {
+          setProfile(p.data);
+          const restored = pathwayResultSchema.safeParse(saved.result);
+          if (restored.success) {
+            setResult(restored.data);
+            setShowResult(true);
+          }
+        }
+      }
     } catch {
-      /* Storage is optional. */
+      /* Optional session storage. */
     }
     setReady(true);
+    return () => abort.current?.abort();
   }, []);
   useEffect(() => {
-    if (ready) {
+    if (ready)
       try {
-        localStorage.setItem("yes-health-profile", JSON.stringify(profile));
+        sessionStorage.setItem(sessionKey, JSON.stringify({ profile, result }));
       } catch {
-        /* Continue without storage. */
+        /* Continue in memory. */
       }
-    }
-  }, [profile, ready]);
-  const toggle = (field: "background" | "interests" | "skills" | "contributions", value: string) =>
+  }, [profile, result, ready]);
+  const toggle = (field: "roles" | "interests" | "contributions", value: string) =>
     setProfile((p) => ({
       ...p,
       [field]: p[field].includes(value)
         ? p[field].filter((v) => v !== value)
         : [...p[field], value],
     }));
-  const generate = async () => {
-    setLoading(true);
-    await new Promise((r) => setTimeout(r, 1000));
-    setResult(true);
+  const reset = () => {
+    abort.current?.abort();
+    setProfile(newPathwayProfile());
+    setResult(null);
+    setShowResult(false);
     setLoading(false);
+    setStep(0);
+    setError("");
+    try {
+      sessionStorage.removeItem(sessionKey);
+      localStorage.removeItem("yes-health-profile");
+    } catch {
+      /* Optional storage. */
+    }
   };
-  const selections =
-    step === 1
-      ? backgroundOptions
-      : step === 2
-        ? interestOptions
-        : step === 3
-          ? skillOptions
-          : contributionOptions;
-  const field =
-    step === 1 ? "background" : step === 2 ? "interests" : step === 3 ? "skills" : "contributions";
+  const generate = async () => {
+    setError("");
+    setLoading(true);
+    setStatus("Connecting your profile to verified strategy evidence…");
+    const controller = new AbortController();
+    abort.current = controller;
+    try {
+      const response = await fetch("/api/pathway", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(profile),
+        signal: controller.signal,
+      });
+      if (!response.ok) {
+        const body = await response.json();
+        throw new Error(body.message ?? "Pathway generation is temporarily unavailable.");
+      }
+      if (!response.body) throw new Error("No pathway response was received.");
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let completed = false;
+      const consume = (line: string) => {
+        if (!line.trim()) return;
+        const event = JSON.parse(line);
+        if (event.type === "status") setStatus(event.message);
+        if (event.type === "error") throw new Error(event.message);
+        if (event.type === "result") {
+          setResult(pathwayResultSchema.parse(event.data));
+          setShowResult(true);
+          completed = true;
+        }
+      };
+      while (true) {
+        const { done, value } = await reader.read();
+        buffer += decoder.decode(value, { stream: !done });
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const line of lines) consume(line);
+        if (done) break;
+      }
+      consume(buffer);
+      if (!completed)
+        throw new Error("Your pathway was interrupted. Your responses are still here.");
+    } catch (e) {
+      if (!controller.signal.aborted)
+        setError(e instanceof Error ? e.message : "Your pathway couldn't be generated.");
+    } finally {
+      if (abort.current === controller) {
+        abort.current = null;
+        setLoading(false);
+      }
+    }
+  };
+  const choices = (options: string[], field: "roles" | "interests" | "contributions") => (
+    <div className="choice-grid">
+      {options.map((option) => (
+        <Button
+          variant="choice"
+          key={option}
+          aria-pressed={profile[field].includes(option)}
+          onClick={() => toggle(field, option)}
+        >
+          {option}
+          {profile[field].includes(option) ? (
+            <Check className="size-4 shrink-0" />
+          ) : (
+            <span className="size-4 border rounded-sm shrink-0" />
+          )}
+        </Button>
+      ))}
+    </div>
+  );
   if (loading)
     return (
       <main className="pathway-page">
         <div className="container loading-pathway" role="status">
-          <LoaderCircle className="size-10" />
-          <h2>Connecting your interests to possibilities…</h2>
-          <p>Your sample pathway is taking shape.</p>
+          <LoaderCircle className="size-10 motion-safe:animate-spin" />
+          <h2>Your pathway is taking shape.</h2>
+          <p>{status}</p>
+          <Button variant="outline" onClick={() => abort.current?.abort()}>
+            <Square className="size-4" />
+            Stop generation
+          </Button>
         </div>
       </main>
     );
-  if (result) {
-    const matches = matchObjectives(profile);
+  if (showResult && result)
     return (
       <main>
         <section className="page-intro">
           <div className="container">
-            <div className="eyebrow">Your personal starting point</div>
-            <h1>
-              {profile.country
-                ? `Hello, changemaker in ${profile.country}.`
-                : "Hello, future changemaker."}
-            </h1>
-            <p>
-              Your perspective belongs in Africa’s public health future. Here are some places to
-              start exploring.
-            </p>
+            <div className="eyebrow">Your Pathway · A personal interpretation</div>
+            <h1>{result.title}</h1>
+            <p>{result.explanation}</p>
             <div className="result-summary">
-              {[
-                ...profile.background,
-                ...profile.interests,
-                ...profile.skills,
-                ...profile.contributions,
-              ].map((v, i) => (
-                <span key={`${v}-${i}`} className="tag">
-                  {v}
-                </span>
-              ))}
-              {profile.other && <span className="tag">{profile.other}</span>}
+              {[profile.country, ...profile.roles, ...profile.interests]
+                .filter(Boolean)
+                .map((v) => (
+                  <span className="tag" key={v}>
+                    {v}
+                  </span>
+                ))}
             </div>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setResult(false);
-                setStep(0);
-              }}
-            >
-              <RotateCcw />
-              Edit my responses
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setShowResult(false);
+                  setStep(0);
+                }}
+              >
+                <Pencil />
+                Edit my profile
+              </Button>
+              <Button onClick={generate}>
+                <RotateCcw />
+                Regenerate pathway
+              </Button>
+              <Button variant="ghost" onClick={reset}>
+                <RotateCcw />
+                Start again
+              </Button>
+            </div>
+            {error && (
+              <p role="alert" className="notice mt-5">
+                {error}
+              </p>
+            )}
           </div>
         </section>
         <section className="section">
           <div className="container">
-            <div className="notice">
-              <Info className="size-4" />
-              <span>
-                Sample personalised guidance, generated by frontend matching rules—not a live AI
-                model. Future AI-generated recommendations will remain guidance, not official Africa
-                CDC recruitment, appointments or endorsements.
-              </span>
-            </div>
-            <h2 className="mt-10">Objectives that connect with you</h2>
+            <h2>Where you fit in YES!Health</h2>
+            <p className="text-muted-foreground">
+              Personalized alignments—not official rankings or assignments.
+            </p>
             <div className="results-grid">
-              {matches.map((o) => (
-                <article className="result-card" key={o.id}>
-                  <span className="eyebrow">Objective 0{o.id}</span>
-                  <o.icon className="size-7 text-primary" />
-                  <h3>{o.title}</h3>
-                  <p>
-                    {o.matches.length
-                      ? `Your selection of ${o.matches.join(", ")} connects to this area.`
-                      : "A broad starting point to explore, even if you have not shared a profile."}
-                  </p>
-                  <h4 className="text-sm mt-5">Possible contribution pathways</h4>
-                  <ul>
-                    {o.pathways.map((p) => (
-                      <li key={p}>{p}</li>
+              {result.alignments.map((a, i) => {
+                const objective = objectives.find((o) => o.id === a.objective);
+                return (
+                  <article className="result-card" key={a.objective}>
+                    <span className="eyebrow">
+                      Alignment {i + 1} · Objective {a.objective}
+                    </span>
+                    {objective && <objective.icon className="size-7 text-primary mt-4" />}
+                    <h3>{a.title}</h3>
+                    <p>{a.why}</p>
+                    <h4 className="text-sm mt-5">Strategy-backed direction</h4>
+                    <p>{a.direction}</p>
+                    {a.citations.map((c) => (
+                      <a
+                        key={c.id}
+                        href={c.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-start gap-2 text-muted-foreground"
+                      >
+                        <BookOpen className="size-3 shrink-0 mt-1" />
+                        <span>
+                          {c.section} · {/^[0-9]/.test(c.page) ? `p. ${c.page}` : c.page}
+                        </span>
+                      </a>
                     ))}
-                  </ul>
-                  <h4 className="text-sm mt-5">Skills to develop</h4>
-                  <p>
-                    {o.id === 4
-                      ? "Research literacy, data analysis and project planning"
-                      : o.id === 2
-                        ? "Accessible design, communication and community listening"
-                        : "Collaboration, leadership and project planning"}
-                  </p>
-                  <Button asChild variant="outline">
-                    <Link to="/explore/$objective" params={{ objective: `objective-${o.id}` }}>
-                      Explore objective <ArrowUpRight />
-                    </Link>
-                  </Button>
-                </article>
-              ))}
+                    <Button asChild variant="outline">
+                      <Link
+                        to="/explore/$objective"
+                        params={{ objective: `objective-${a.objective}` }}
+                      >
+                        Explore objective <ArrowUpRight />
+                      </Link>
+                    </Button>
+                  </article>
+                );
+              })}
             </div>
             <div className="dual-section mt-10">
               <div>
-                <h2>Your next steps</h2>
-                <ol className="list-decimal pl-5 space-y-3 text-muted-foreground">
-                  <li>Read one objective in the original strategy.</li>
-                  <li>Choose one skill to develop or one small project to explore.</li>
-                  <li>Talk to a local youth organisation or public health community.</li>
-                </ol>
+                <h2>Your potential contribution</h2>
+                <ul className="list-disc pl-5 space-y-3 text-muted-foreground">
+                  {result.contributions.map((v, i) => (
+                    <li key={i}>{v}</li>
+                  ))}
+                </ul>
               </div>
               <div>
-                <h2>Keep your curiosity moving.</h2>
-                <a
-                  href={strategyUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="section-link mb-5"
-                >
-                  Resource: Official YES!Health strategy <ArrowUpRight className="size-4" />
-                </a>
+                <h2>Areas you could develop</h2>
+                {result.development.map((d, i) => (
+                  <div key={i} className="mb-6">
+                    <h3 className="text-base">{d.area}</h3>
+                    <p>{d.why}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="mt-12">
+              <div className="eyebrow">Suggested actions</div>
+              <h2>Your next steps</h2>
+              <ol className="list-decimal pl-5 space-y-4 text-muted-foreground max-w-3xl">
+                {result.actions.map((v, i) => (
+                  <li key={i}>{v}</li>
+                ))}
+              </ol>
+              {result.uncertainty && (
+                <p className="text-sm text-muted-foreground mt-6">{result.uncertainty}</p>
+              )}
+            </div>
+            <div className="mt-12 border-t pt-8">
+              <h2>Your starting point</h2>
+              <p className="max-w-3xl">{result.startingPoint}</p>
+              <p className="text-sm text-muted-foreground">
+                The Take Action directory currently contains sample listings, not verified
+                opportunities.
+              </p>
+              <div className="flex flex-wrap gap-3">
                 <Button asChild>
                   <Link
                     to="/ask"
-                    search={{
-                      context: `I'm exploring my pathway as ${profile.background.join(", ") || "a young person"}, interested in ${profile.interests.join(", ") || "public health"}.`,
-                    }}
+                    search={{ context: `My pathway is ${result.title}. ${result.startingPoint}` }}
                   >
                     <MessageCircle />
-                    Ask the AI Guide
+                    Explore with the AI Guide
                   </Link>
                 </Button>
-                <Button asChild variant="outline" className="ml-2 mt-2">
+                <Button asChild variant="outline">
                   <Link to="/opportunities">
-                    Explore resources <ArrowUpRight />
+                    Take Action directory <ArrowUpRight />
                   </Link>
+                </Button>
+                <Button variant="ghost" onClick={() => setShowResult(false)}>
+                  <ArrowLeft />
+                  Back to my profile
                 </Button>
               </div>
             </div>
@@ -219,149 +346,148 @@ function Pathway() {
         </section>
       </main>
     );
-  }
   return (
     <main>
-      {step === -1 ? (
-        <>
-          <section className="page-intro">
-            <div className="container">
-              <div className="eyebrow">Your background. Your interests. Your contribution.</div>
-              <h1>Find your place in YES!Health.</h1>
-              <p>
-                Your background, skills and interests could connect to different parts of Africa’s
-                public health future. Tell us a little about yourself and explore where you might
-                fit.
-              </p>
-            </div>
-          </section>
-          <section className="section">
-            <div className="container max-w-3xl">
-              <Compass className="size-10 text-primary mb-7" strokeWidth={1.4} />
-              <h2>A pathway that starts with you.</h2>
-              <p className="section-copy">
-                Five short steps. No account needed. Share only what you feel comfortable
-                sharing—you can skip any question and still explore a pathway.
-              </p>
-              <div className="notice mb-8">
-                <Info className="size-4" />
-                <span>
-                  Your responses are saved only in this browser when storage is available. This
-                  prototype uses sample matching, not a live AI model.
+      <section className="page-intro">
+        <div className="container">
+          <div className="eyebrow">Discover → Understand → Connect → Act</div>
+          <h1>Find your place in YES!Health.</h1>
+          <p>
+            Connect your background and ambitions with a practical starting point for youth health
+            in Africa. Every question is optional.
+          </p>
+        </div>
+      </section>
+      <section className="pathway-page">
+        <div className="container pathway-layout">
+          <aside className="step-list" aria-label="Pathway progress">
+            {steps.map((s, i) => (
+              <div
+                className={`step-item ${step === i ? "current" : ""} ${step > i ? "completed" : ""}`}
+                key={s}
+              >
+                <span className="step-counter">
+                  {step > i ? <Check className="size-3" /> : i + 1}
                 </span>
+                <span className="step-label">{s}</span>
               </div>
-              <Button size="lg" onClick={() => setStep(0)}>
-                Let’s find my pathway <ArrowRight />
-              </Button>
-              <Button variant="link" onClick={generate}>
-                Continue without personalisation <ArrowUpRight />
-              </Button>
-            </div>
-          </section>
-        </>
-      ) : (
-        <section className="pathway-page">
-          <div className="container pathway-layout">
-            <aside className="step-list" aria-label="Pathway progress">
-              {steps.map((s, i) => (
-                <div
-                  className={`step-item ${step === i ? "current" : ""} ${step > i ? "completed" : ""}`}
-                  key={s}
+            ))}
+          </aside>
+          <div className="form-content min-w-0">
+            <div className="eyebrow">Step {step + 1} of 4 · Optional</div>
+            {step === 0 ? (
+              <>
+                <h2>Where are you starting from?</h2>
+                <label className="block text-sm mt-6 mb-2" htmlFor="pathway-country">
+                  Where are you based?
+                </label>
+                <Select
+                  value={profile.country || "unspecified"}
+                  onValueChange={(v) =>
+                    setProfile((p) => ({ ...p, country: v === "unspecified" ? "" : v }))
+                  }
                 >
-                  <span className="step-counter">
-                    {step > i ? <Check className="size-3" /> : i + 1}
-                  </span>
-                  <span className="step-label">{s}</span>
-                </div>
-              ))}
-            </aside>
-            <div className="form-content">
-              <div className="eyebrow">Step {step + 1} of 5 · Optional</div>
-              <h2>
-                {step === 0
-                  ? "Which African country are you based in?"
-                  : step === 1
-                    ? "Which best describes you?"
-                    : step === 2
-                      ? "What areas interest you?"
-                      : step === 3
-                        ? "What skills do you bring?"
-                        : "How would you like to contribute?"}
-              </h2>
-              <p>
-                {step === 0
-                  ? "Your context can help shape your journey. You can also leave this blank."
-                  : "Choose all that feel like you. There is no single right answer."}
-              </p>
-              {step === 0 ? (
-                <>
-                  <label htmlFor="country" className="sr-only">
-                    Country
-                  </label>
-                  <select
-                    id="country"
-                    className="country-select"
-                    value={profile.country}
-                    onChange={(e) => setProfile((p) => ({ ...p, country: e.target.value }))}
-                  >
-                    <option value="">Select your country (optional)</option>
-                    {countries.map((c) => (
-                      <option key={c}>{c}</option>
+                  <SelectTrigger id="pathway-country" className="h-12">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="unspecified">Prefer not to say</SelectItem>
+                    {pathwayCountries.map((c) => (
+                      <SelectItem value={c} key={c}>
+                        {c}
+                      </SelectItem>
                     ))}
-                  </select>
-                </>
-              ) : (
-                <div className="choice-grid">
-                  {selections.map((s) => (
-                    <Button
-                      variant="choice"
-                      key={s}
-                      aria-pressed={profile[field].includes(s)}
-                      onClick={() => toggle(field, s)}
-                    >
-                      {s}
-                      {profile[field].includes(s) ? (
-                        <Check className="size-4" />
-                      ) : (
-                        <span className="size-4 border rounded-sm shrink-0" />
-                      )}
-                    </Button>
-                  ))}
-                </div>
-              )}
-              {step === 3 && (
-                <Input
-                  aria-label="Other skills"
-                  placeholder="Any other skills? (optional)"
-                  value={profile.other}
-                  onChange={(e) => setProfile((p) => ({ ...p, other: e.target.value }))}
-                  className="mt-5 h-11"
+                  </SelectContent>
+                </Select>
+                <h3 className="mt-8 text-lg">What best describes you?</h3>
+                <p>Choose all that feel relevant.</p>
+                {choices(pathwayRoles, "roles")}
+              </>
+            ) : step === 1 ? (
+              <>
+                <h2>What are you interested in?</h2>
+                <p>Explore as many connections as you like.</p>
+                {choices(pathwayInterests, "interests")}
+              </>
+            ) : step === 2 ? (
+              <>
+                <h2>What would you like to bring—or discover?</h2>
+                <label htmlFor="experience" className="block text-sm mt-6 mb-2">
+                  Skills or experience (optional)
+                </label>
+                <p>
+                  Tell us about skills you've developed, projects you've worked on, organizations
+                  you've been involved with, or experiences that might be relevant. You can also
+                  leave this blank if you're just starting out.
+                </p>
+                <Textarea
+                  id="experience"
+                  maxLength={1500}
+                  rows={4}
+                  value={profile.experience}
+                  onChange={(e) => setProfile((p) => ({ ...p, experience: e.target.value }))}
                 />
-              )}
-              <div className="form-actions">
-                <Button variant="ghost" onClick={() => setStep(step - 1)}>
-                  <ArrowLeft />
-                  Previous
-                </Button>
-                <div className="flex items-center gap-2">
-                  {step < 4 && (
-                    <Button variant="ghost" onClick={() => setStep(step + 1)}>
-                      Skip
-                    </Button>
-                  )}
-                  <Button onClick={() => (step === 4 ? generate() : setStep(step + 1))}>
-                    {step === 4 ? "Discover my pathway" : "Next"}
-                    <ArrowRight />
-                  </Button>
-                </div>
+                <label htmlFor="aspirations" className="block text-sm mt-8 mb-2">
+                  What would you like to do or achieve? (optional)
+                </label>
+                <p>
+                  What would you like to contribute to health in Africa, explore, learn, or become
+                  involved in?
+                </p>
+                <Textarea
+                  id="aspirations"
+                  maxLength={1500}
+                  rows={4}
+                  value={profile.aspirations}
+                  onChange={(e) => setProfile((p) => ({ ...p, aspirations: e.target.value }))}
+                />
+              </>
+            ) : (
+              <>
+                <h2>How would you prefer to contribute?</h2>
+                <p>You can choose several—or keep exploring.</p>
+                {choices(pathwayContributions, "contributions")}
+              </>
+            )}
+            {error && (
+              <div role="alert" className="notice mt-6">
+                <Info className="size-4" />
+                <span>{error}</span>
               </div>
-              <p className="text-xs mt-6">
-                Personalisation is optional. Your answers stay in this browser.
-              </p>
+            )}
+            <div className="form-actions flex-wrap gap-3">
+              <Button variant="ghost" disabled={step === 0} onClick={() => setStep((s) => s - 1)}>
+                <ArrowLeft />
+                Previous
+              </Button>
+              <Button onClick={() => (step === 3 ? generate() : setStep((s) => s + 1))}>
+                {step === 3 ? "Discover My Pathway" : "Next"}
+                <ArrowRight />
+              </Button>
             </div>
+            <div className="flex flex-wrap gap-2 mt-3">
+              {step < 3 && (
+                <Button variant="link" onClick={generate}>
+                  Discover My Pathway now
+                </Button>
+              )}
+              {result && (
+                <Button variant="link" onClick={() => setShowResult(true)}>
+                  Return to my pathway
+                </Button>
+              )}
+              <Button variant="ghost" onClick={reset}>
+                <RotateCcw className="size-4" />
+                Clear my responses
+              </Button>
+            </div>
+            <p className="text-xs mt-6">
+              Your optional answers personalize AI guidance. Kept in this browser session only, not
+              saved as a profile. Avoid sensitive information.
+            </p>
           </div>
-        </section>
-      )}
+        </div>
+      </section>
     </main>
   );
 }

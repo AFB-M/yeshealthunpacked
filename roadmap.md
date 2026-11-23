@@ -39,3 +39,8 @@
 - [x] Compare eight actual factual, personal, comparison and boundary answers before and after refinement
 - [x] Refine structured response behavior and contextual uncertainty without changing retrieval or chat design
 - [x] Test grounded interpretation, action sequences, citations, follow-ups and unchanged chat controls
+
+## AI-powered My Pathway
+- [x] Replace sample matching with optional profile discovery and grounded generated results
+- [x] Reuse protected AI and retrieval with validated objective citations and genuine-resource boundaries
+- [x] Verify six distinct live profiles, editing, regeneration, reset, errors and desktop/mobile behavior

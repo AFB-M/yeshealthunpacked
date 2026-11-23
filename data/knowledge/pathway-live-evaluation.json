@@ -1,0 +1,484 @@
+[
+  {
+    "profile": {
+      "country": "Nigeria",
+      "roles": [
+        "Medical or healthcare student"
+      ],
+      "interests": [
+        "Research",
+        "Digital health",
+        "Artificial intelligence",
+        "Community health"
+      ],
+      "experience": "Student with some research and technology project exposure.",
+      "aspirations": "",
+      "contributions": []
+    },
+    "status": 200,
+    "latency_seconds": 18.73,
+    "result": {
+      "title": "Connect Community Health Questions with Digital Research",
+      "explanation": "As a medical or healthcare student in Nigeria with some research and technology project exposure, you could explore how digital tools make community-health information easier to understand. This independent pathway combines your research, AI and community-health interests through a small non-clinical project—not a diagnostic tool or an official Africa CDC opportunity.",
+      "alignments": [
+        {
+          "objective": 4,
+          "title": "Talent and Workforce Development",
+          "why": "Your student stage and initial project exposure make developing research judgement and evaluating digital tools a useful next step before attempting health-facing AI.",
+          "direction": "Support young and early-career researchers through short courses and abstract mentorship, and expand access to training through online tools.",
+          "citations": [
+            {
+              "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+              "page": "37",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        },
+        {
+          "objective": 2,
+          "title": "Accessible and Inclusive Spaces",
+          "why": "Your digital-health and community-health interests intersect in making reliable information more accessible to young people.",
+          "direction": "Establish digital platforms and communication channels for youth to access and exchange knowledge and resources.",
+          "citations": [
+            {
+              "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 2: Accessible and Inclusive Spaces",
+              "page": "35",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        }
+      ],
+      "contributions": [
+        "Prepare a short evidence brief on one barrier to young people accessing community-health information in a Nigerian context you choose.",
+        "Draw on your technology project exposure to sketch a searchable, non-clinical information interface using public materials.",
+        "Compare a small set of AI-generated summaries with their source texts, documenting omissions and unsupported claims rather than publishing unchecked advice."
+      ],
+      "development": [
+        {
+          "area": "Focused evidence appraisal",
+          "why": "Helps turn your research exposure into a clear question, transparent source selection and appropriately limited conclusions."
+        },
+        {
+          "area": "AI evaluation and privacy",
+          "why": "Supports testing factual fidelity and bias without uploading personal health information."
+        },
+        {
+          "area": "Accessible health communication",
+          "why": "Helps you consider language, readability and connectivity rather than assuming a digital interface works equally well for everyone."
+        }
+      ],
+      "actions": [
+        "Choose one community-health information topic and audience in Nigeria. Write a one-paragraph question about information access—not diagnosis—and list what your project will exclude.",
+        "Review three to five publicly available authoritative materials on that topic. Produce a source table recording key messages, dates, intended audiences and gaps.",
+        "Create a paper or clickable interface mock-up using those materials. If testing AI summaries, keep them offline from users and produce a source-by-source error checklist.",
+        "Ask a willing peer to try finding information in the mock-up without sharing health details. Record usability issues, revise the design and assemble a one-page project brief with limitations."
+      ],
+      "startingPoint": "Start with Objective 4: turn your research and technology exposure into one careful evidence-to-interface project. First, write a single community-health information question.",
+      "uncertainty": "",
+      "resources": []
+    },
+    "error": null
+  },
+  {
+    "profile": {
+      "country": "Kenya",
+      "roles": [
+        "Technology professional/developer"
+      ],
+      "interests": [
+        "Artificial intelligence",
+        "Health innovation",
+        "Digital health"
+      ],
+      "experience": "Software development, no formal public health experience.",
+      "aspirations": "",
+      "contributions": []
+    },
+    "status": 200,
+    "latency_seconds": 20.83,
+    "result": {
+      "title": "Build a Useful Digital Health Prototype—Without Clinical Risk",
+      "explanation": "Your software development experience and interests in AI and digital health offer a practical entry into youth health engagement. With no formal public health experience, start with a non-clinical knowledge-sharing prototype while learning the health context. This is an independent suggested pathway, not an Africa CDC appointment or programme.",
+      "alignments": [
+        {
+          "objective": 2,
+          "title": "Accessible and Inclusive Spaces",
+          "why": "Your strongest immediate fit is applying software development to make health knowledge easier for young people to find and exchange, rather than attempting diagnosis or treatment tools.",
+          "direction": "Establish sustainable digital platforms and communication channels for young people to access and exchange knowledge and resources.",
+          "citations": [
+            {
+              "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 2: Accessible and Inclusive Spaces",
+              "page": "35",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        },
+        {
+          "objective": 4,
+          "title": "Talent and Workforce Development",
+          "why": "Learning public health fundamentals alongside a small build would help you connect technical decisions to health needs without assuming clinical expertise.",
+          "direction": "Use online tools and audiovisual learning to improve youth access to training and mentorship.",
+          "citations": [
+            {
+              "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+              "page": "37",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        }
+      ],
+      "contributions": [
+        "Prototype a searchable collection of checked public health learning materials relevant to young people in Kenya.",
+        "Explore AI-assisted topic tagging against a simple keyword baseline, keeping source text visible and avoiding generated medical advice.",
+        "Document usability problems and technical limitations so others can assess and improve the prototype."
+      ],
+      "development": [
+        {
+          "area": "Public health foundations",
+          "why": "Learn how prevention, health systems and equity shape whether a digital feature addresses a meaningful need."
+        },
+        {
+          "area": "Responsible AI and information quality",
+          "why": "Practise checking source reliability, tagging errors and unsupported outputs before using AI in a health context."
+        },
+        {
+          "area": "Accessible, privacy-preserving design",
+          "why": "Explore low-bandwidth interfaces and testing methods that need no identifiable health information."
+        }
+      ],
+      "actions": [
+        "Write a one-page brief for one task: helping a young person locate a public health learning resource. Define the audience, scope and exclusions—no diagnosis, personalised advice or health-data collection.",
+        "Read introductory public health material and assemble ten checked, publicly available learning items. Produce a source inventory recording publisher, date and topic.",
+        "Build a small search-and-filter demo using that inventory. Add optional AI tagging only for comparison; produce a working prototype with source links and a short limitations note.",
+        "Test five fictional search tasks for relevance, source traceability and mobile usability. Record failures in a test report, then revise the weakest feature."
+      ],
+      "startingPoint": "Objective 2: turn your coding experience into clearer access to health knowledge. Start with a one-page brief for a source-backed learning-resource finder—not a medical adviser.",
+      "uncertainty": "",
+      "resources": []
+    },
+    "error": null
+  },
+  {
+    "profile": {
+      "country": "Ghana",
+      "roles": [
+        "Community volunteer"
+      ],
+      "interests": [
+        "Community health",
+        "Health advocacy",
+        "Health education"
+      ],
+      "experience": "Volunteer with limited formal public health training.",
+      "aspirations": "",
+      "contributions": []
+    },
+    "status": 200,
+    "latency_seconds": 17.49,
+    "result": {
+      "title": "Turn Community Volunteering into Clear Health Education",
+      "explanation": "Your community volunteering and interests in health education and advocacy point toward a small, practical outreach contribution in Ghana. With limited formal public health training, a useful starting role is sharing checked information and improving its clarity—not providing clinical advice. This is an independent suggested pathway, not an Africa CDC assignment.",
+      "alignments": [
+        {
+          "objective": 3,
+          "title": "Youth-led and Youth-oriented Partnerships",
+          "why": "Your volunteer background fits contributing to community outreach alongside an existing youth or community group, if one welcomes your help.",
+          "direction": "Encourage multisectoral actors to partner with youth organisations and networks to run public health projects.",
+          "citations": [
+            {
+              "id": "47cf46e1-e740-4abf-979f-489039e4531d",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 3: Youth-led and Youth-oriented Partnerships",
+              "page": "36",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        },
+        {
+          "objective": 4,
+          "title": "Talent and Workforce Development",
+          "why": "Learning alongside a modest outreach task would help you strengthen your public health understanding without assuming prior professional training.",
+          "direction": "Use online tools and audiovisual learning materials to improve youth access to mentorship and training.",
+          "citations": [
+            {
+              "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+              "page": "37",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        }
+      ],
+      "contributions": [
+        "Help share existing, checked health education materials on one community health topic you choose.",
+        "Identify confusing wording in awareness materials and suggest plain-language improvements for review.",
+        "Support a small discussion by recording general information questions, without names or personal health histories."
+      ],
+      "development": [
+        {
+          "area": "Public health foundations",
+          "why": "Understanding prevention, health promotion and service access can give your volunteering a clearer purpose."
+        },
+        {
+          "area": "Source checking and communication",
+          "why": "Checking authorship, dates and intended audiences helps you share accurate, understandable messages."
+        },
+        {
+          "area": "Volunteer boundaries and privacy",
+          "why": "Recognising when a question needs a qualified professional keeps education separate from individual medical advice."
+        }
+      ],
+      "actions": [
+        "Choose one community health topic and audience in Ghana. Write a three-sentence brief stating who you want to reach, what they should understand and your non-clinical volunteer role.",
+        "Find an existing health education material from an identifiable public health authority. Record its publisher, date, intended audience and three key messages; leave out claims you cannot verify.",
+        "Check whether a local community or youth group exists and welcomes volunteer education support. If so, share your brief and request review of the material and a clearly bounded task.",
+        "If welcomed, use the reviewed material in a small awareness activity. Produce a short reflection noting what was shared, confusing wording and general questions—without identifiable health information."
+      ],
+      "startingPoint": "Start with objective 3: bring clear, checked health education to community outreach. Your first move is a three-sentence brief for one topic and one audience.",
+      "uncertainty": "",
+      "resources": []
+    },
+    "error": null
+  },
+  {
+    "profile": {
+      "country": "",
+      "roles": [
+        "Student"
+      ],
+      "interests": [
+        "Epidemiology",
+        "Health policy",
+        "Research",
+        "Health equity and inclusion"
+      ],
+      "experience": "Public health student.",
+      "aspirations": "",
+      "contributions": []
+    },
+    "status": 200,
+    "latency_seconds": 16.65,
+    "result": {
+      "title": "Turn an Equity Question into a Policy Brief",
+      "explanation": "Your public health studies and interests in epidemiology, research, policy and inclusion fit a small evidence-to-policy project. With no specific project experience or career goal stated, a focused desk-based brief offers an exploratory way to connect these interests without needing institutional access. This is an independent suggested pathway, not an Africa CDC placement.",
+      "alignments": [
+        {
+          "objective": 4,
+          "title": "Talent and Workforce Development",
+          "why": "Developing an evidence question and interpreting epidemiological findings would connect your public health studies with your research interests.",
+          "direction": "Support young and early-career researchers through thematic learning, abstract mentorship and short courses, and broaden access to training through online tools.",
+          "citations": [
+            {
+              "id": "d75dcfeb-7203-461e-a78a-09258a1c4ab4",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 4: Talent/Workforce Development for Youth",
+              "page": "37",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        },
+        {
+          "objective": 2,
+          "title": "Accessible and Inclusive Spaces",
+          "why": "Your interests in health policy and inclusion could translate into explaining whose perspectives and needs are missing from published evidence and policy discussions.",
+          "direction": "Facilitate accessible physical and digital spaces for youth knowledge exchange and integrate youth voices and knowledge into policy processes.",
+          "citations": [
+            {
+              "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 2: Accessible and Inclusive Spaces",
+              "page": "35",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        }
+      ],
+      "contributions": [
+        "Draft a student evidence brief on one health-access inequality, distinguishing documented findings from unanswered questions.",
+        "Create a simple table comparing how published studies define populations, measure inequalities and acknowledge limitations.",
+        "Prepare a plain-language discussion summary explaining the evidence and possible policy implications without overstating causality."
+      ],
+      "development": [
+        {
+          "area": "Epidemiological interpretation",
+          "why": "Practising comparison of rates, denominators and study designs will help you avoid misleading conclusions."
+        },
+        {
+          "area": "Equity-focused evidence appraisal",
+          "why": "Examining who is included or excluded will connect your research interests with meaningful inclusion."
+        },
+        {
+          "area": "Policy writing",
+          "why": "Separating findings, uncertainties and policy options makes a short brief useful beyond coursework."
+        }
+      ],
+      "actions": [
+        "Choose one health-access issue from your studies and one population of interest. Write a single question specifying the inequality you want to understand.",
+        "Find three publicly accessible studies or reports addressing that question. Produce an evidence table recording population, methods, main findings and limitations; use only published aggregate information.",
+        "Write a one-page brief with the question, two supported findings, one evidence gap and one policy option to explore. Explain how that option follows from the findings.",
+        "Ask a willing classmate to mark unclear claims and missing perspectives. Revise the brief and keep a short change log showing what their feedback improved."
+      ],
+      "startingPoint": "Start with Objective 4: turn your research interest into an equity-focused evidence brief. Today, write one clear question about a health-access inequality.",
+      "uncertainty": "",
+      "resources": []
+    },
+    "error": null
+  },
+  {
+    "profile": {
+      "country": "",
+      "roles": [
+        "Youth leader/organization leader"
+      ],
+      "interests": [
+        "Leadership",
+        "Partnerships and collaboration",
+        "Health advocacy"
+      ],
+      "experience": "Lead a youth organization.",
+      "aspirations": "",
+      "contributions": [
+        "Programme implementation"
+      ]
+    },
+    "status": 200,
+    "latency_seconds": 18.87,
+    "result": {
+      "title": "Turn Youth Leadership into a Shared Advocacy Project",
+      "explanation": "Leading a youth organization gives you a practical starting point for your interests in leadership, collaboration and health advocacy. Your stated contribution—programme implementation—fits a small, jointly designed advocacy project. This is an independent pathway interpretation, not an Africa CDC appointment or invitation.",
+      "alignments": [
+        {
+          "objective": 3,
+          "title": "Youth-led and Youth-oriented Partnerships",
+          "why": "This is your strongest fit: you could help your organization define a manageable project and explore complementary contributions from another group.",
+          "direction": "Encourage multisectoral actors to partner with youth organizations and networks to run public health projects.",
+          "citations": [
+            {
+              "id": "47cf46e1-e740-4abf-979f-489039e4531d",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 3: Youth-led and Youth-oriented Partnerships",
+              "page": "36",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        },
+        {
+          "objective": 2,
+          "title": "Accessible and Inclusive Spaces",
+          "why": "Your advocacy and leadership interests could support spaces where members exchange knowledge and shape the organization's health activities.",
+          "direction": "Facilitate inclusive physical and digital spaces for youth engagement, knowledge exchange and collaboration.",
+          "citations": [
+            {
+              "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 2: Accessible and Inclusive Spaces",
+              "page": "35",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        }
+      ],
+      "contributions": [
+        "Coordinate a small advocacy pilot with agreed tasks, deadlines and a delivery checklist.",
+        "Draft a collaboration brief explaining your organization's proposed role and the support it would seek.",
+        "Facilitate a member discussion so the project's topic and format reflect youth priorities rather than leadership preferences alone."
+      ],
+      "development": [
+        {
+          "area": "Partnership scoping",
+          "why": "Practise defining shared aims, responsibilities and limits before committing your organization to joint delivery."
+        },
+        {
+          "area": "Evidence-informed advocacy",
+          "why": "Learn to distinguish verified health information from persuasive messaging, keeping advocacy accurate and non-clinical."
+        },
+        {
+          "area": "Inclusive implementation and review",
+          "why": "Build simple ways for members to influence decisions and assess whether activities were useful."
+        }
+      ],
+      "actions": [
+        "Write a one-page project brief: one health advocacy topic, intended audience, proposed activity and what your organization can realistically contribute. Mark unknown capacity explicitly.",
+        "Invite willing members to review the brief in a short discussion or written exchange. Produce a revised version with their priorities and accessibility needs, without collecting personal health information.",
+        "Check whether a relevant local or online organization exists and welcomes collaboration. If so, send the brief with one specific request, such as reviewing awareness materials; record any agreed responsibilities.",
+        "Run a modest discussion or awareness activity using existing, checked public health materials. Produce a delivery log and a short review of non-identifying feedback to decide what to improve."
+      ],
+      "startingPoint": "Start with objective 3: turn your youth leadership into a practical collaboration brief—one topic, one activity and one clearly defined contribution.",
+      "uncertainty": "",
+      "resources": []
+    },
+    "error": null
+  },
+  {
+    "profile": {
+      "country": "",
+      "roles": [
+        "Student"
+      ],
+      "interests": [],
+      "experience": "",
+      "aspirations": "",
+      "contributions": []
+    },
+    "status": 200,
+    "latency_seconds": 14.35,
+    "result": {
+      "title": "Start Small: Explore Youth Participation",
+      "explanation": "With only your Student role supplied, a useful starting point is exploring how young people can contribute to public health knowledge-sharing—without assuming your subject, experience or career plans. This independent pathway suggests a small learning-and-explanation project, rather than a professional or clinical role.",
+      "alignments": [
+        {
+          "objective": 2,
+          "title": "Accessible and Inclusive Spaces",
+          "why": "Knowledge-sharing offers you a low-pressure way to explore public health participation before choosing a specialism or longer-term commitment.",
+          "direction": "Facilitate accessible physical and digital spaces for meaningful youth engagement and collaboration, including channels for exchanging knowledge and resources.",
+          "citations": [
+            {
+              "id": "8b325858-5c04-4a10-af63-36730abe3f36",
+              "title": "Youth Engagement and Participation in Global Health Strategy 2025–2028",
+              "section": "Strategic objective 2: Accessible and Inclusive Spaces",
+              "page": "35",
+              "url": "https://youth.africacdc.org/yeshealth-strategy/"
+            }
+          ]
+        }
+      ],
+      "contributions": [
+        "Create a short, plain-language student summary of what meaningful youth participation could look like under Objective 2.",
+        "Offer a learner’s perspective by identifying unclear terms and turning them into questions for further exploration."
+      ],
+      "development": [
+        {
+          "area": "Strategy literacy",
+          "why": "Distinguishing an official provision from your own proposed activity helps keep your summary accurate."
+        },
+        {
+          "area": "Accessible communication",
+          "why": "Practising clear wording helps make public health participation understandable to peers from different subjects."
+        },
+        {
+          "area": "Reflective learning",
+          "why": "Recording which questions interest you can help you choose a direction without prematurely committing to a specialism."
+        }
+      ],
+      "actions": [
+        "Read the supplied Objective 2 passage and make a two-column note: what the strategy proposes, and what you want to understand better. Finish with three questions.",
+        "Choose one question and draft a 150-word explanation using only the supplied strategy passages. Label your own suggestions separately from official provisions.",
+        "If a peer is willing, ask them to read the draft and identify one unclear phrase and one unanswered question. Otherwise, review it yourself for jargon. Produce a revised version without asking for personal health information.",
+        "Write a short reflection naming the aspect you most want to explore next—such as clear communication or youth participation—and one concrete output you could make next."
+      ],
+      "startingPoint": "Objective 2: make participation easier to understand. Start with a two-column reading note, then turn it into a clear student-facing summary.",
+      "uncertainty": "",
+      "resources": []
+    },
+    "error": null
+  }
+]
